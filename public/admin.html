@@ -644,9 +644,202 @@
       display: none;
       box-shadow: 0 4px 14px rgba(0,0,0,0.2);
     }
+
+    /* ==================== SECURE LOGIN SCREEN ==================== */
+    #loginScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      background: linear-gradient(155deg, #0A192F 0%, #162B4D 55%, #0F172A 100%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 410px;
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+      border-top: 5px solid var(--gold-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .login-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .login-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      object-fit: contain;
+      background: #FFFBEB;
+      border: 2px solid #FDE68A;
+      padding: 5px;
+      margin-bottom: 4px;
+    }
+
+    .login-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      letter-spacing: -0.3px;
+    }
+
+    .login-subtitle {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .role-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #F1F5F9;
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .role-tab {
+      border: none;
+      background: transparent;
+      padding: 9px 8px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .role-tab.active {
+      background: var(--navy-dark);
+      color: #FDE68A;
+      box-shadow: 0 2px 8px rgba(10, 25, 47, 0.2);
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap .form-input {
+      width: 100%;
+      padding-right: 42px;
+    }
+
+    .btn-eye {
+      position: absolute;
+      right: 10px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 1rem;
+      color: var(--text-muted);
+      padding: 4px;
+    }
+
+    .login-error {
+      display: none;
+      background: var(--red-bg);
+      border: 1px solid #FECACA;
+      color: var(--red-status);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .login-footer-link {
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    .login-footer-link a {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy-primary);
+      text-decoration: none;
+    }
+
+    .btn-logout {
+      background: rgba(220, 38, 38, 0.22);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #FECACA;
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    #appShell {
+      display: none;
+    }
   </style>
 </head>
 <body>
+
+  <!-- ==================== SECURE LOGIN GATE ==================== -->
+  <section id="loginScreen">
+    <form class="login-card" onsubmit="handleLoginSubmit(event)">
+      <div class="login-header">
+        <img src="./market_logo.png" alt="Naseeb Lal Market" class="login-logo" onerror="this.style.display='none'">
+        <div class="login-title">NASEEB LAL MARKET</div>
+        <div class="login-subtitle">🔐 Admin & Sub-Admin Secure Portal</div>
+      </div>
+
+      <div class="role-tabs">
+        <button type="button" class="role-tab active" id="roleTabAdmin" onclick="selectLoginRole('ADMIN')">
+          🛡️ Master Admin
+        </button>
+        <button type="button" class="role-tab" id="roleTabSubAdmin" onclick="selectLoginRole('SUB_ADMIN')">
+          👤 Sub Admin
+        </button>
+      </div>
+
+      <div id="loginError" class="login-error"></div>
+
+      <div class="form-group">
+        <label class="form-label" for="loginUsername">Username</label>
+        <input type="text" id="loginUsername" class="form-input" placeholder="Apna username daalein" autocomplete="username" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="loginPassword">Password</label>
+        <div class="password-wrap">
+          <input type="password" id="loginPassword" class="form-input" placeholder="Apna password daalein" autocomplete="current-password" required>
+          <button type="button" class="btn-eye" id="togglePassBtn" onclick="togglePasswordVisibility()" aria-label="Show password">👁️</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary" id="loginSubmitBtn">
+        <span>🔐</span> Sign In Karein
+      </button>
+
+      <div class="login-footer-link">
+        <a href="./index.html">🌐 Kirayedaar hain? Apna Bill Portal yaha kholein →</a>
+      </div>
+    </form>
+  </section>
+
+  <!-- ==================== AUTHENTICATED APP SHELL ==================== -->
+  <div id="appShell">
 
   <!-- Top Sticky Navigation Bar -->
   <header class="top-nav">
@@ -654,12 +847,15 @@
       <img src="./market_logo.png" alt="Logo" class="nav-logo" onerror="this.style.display='none'">
       <div>
         <div class="nav-title">Naseeb Lal Market</div>
-        <div class="nav-subtitle">Commercial ERP • iPhone & Web</div>
+        <div class="nav-subtitle" id="loggedInUserBadge">Commercial ERP • iPhone & Web</div>
       </div>
     </div>
     <div class="nav-actions">
       <button class="btn-sync" id="syncBtn" onclick="refreshData()">
         <span id="syncIcon">🔄</span> Sync
+      </button>
+      <button class="btn-logout" onclick="handleLogout()" title="Logout">
+        <span>🚪</span> Logout
       </button>
     </div>
   </header>
@@ -895,13 +1091,20 @@
     </div>
   </div>
 
+  </div> <!-- End #appShell -->
+
   <!-- Toast Notification -->
   <div id="toast" class="toast">Safal raha!</div>
 
   <!-- Script for Real-Time Firebase Sync & Operations -->
   <script>
     const FIREBASE_BASE = "https://nasseblalmarkt-default-rtdb.firebaseio.com";
-    
+    const MASTER_AUTH_DIGEST = "909a743c18c36604dd720a6714cdedf331e794c294cc5c9ecfc5c726aa941157";
+    const SESSION_KEY = "nlm_web_admin_session_v1";
+    const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+
+    let currentSession = null;
+    let selectedLoginRole = 'ADMIN';
     let allShops = [];
     let allTenants = [];
     let allRents = {};
@@ -914,6 +1117,188 @@
     const isStandalone = window.navigator.standalone || window.matchMedia('(display-mode: standalone)').matches;
     if (isIOS && !isStandalone) {
       document.getElementById('iosPrompt').style.display = 'flex';
+    }
+
+    async function sha256Hex(str) {
+      const enc = new TextEncoder().encode(str);
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await window.crypto.subtle.digest('SHA-256', enc);
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      throw new Error('Secure HTTPS connection required for login.');
+    }
+
+    function selectLoginRole(role) {
+      selectedLoginRole = role;
+      document.getElementById('roleTabAdmin').classList.toggle('active', role === 'ADMIN');
+      document.getElementById('roleTabSubAdmin').classList.toggle('active', role === 'SUB_ADMIN');
+      hideLoginError();
+    }
+
+    function togglePasswordVisibility() {
+      const inp = document.getElementById('loginPassword');
+      const btn = document.getElementById('togglePassBtn');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        btn.innerText = '🙈';
+      } else {
+        inp.type = 'password';
+        btn.innerText = '👁️';
+      }
+    }
+
+    function showLoginError(msg) {
+      const el = document.getElementById('loginError');
+      el.innerText = msg;
+      el.style.display = 'block';
+    }
+
+    function hideLoginError() {
+      const el = document.getElementById('loginError');
+      el.style.display = 'none';
+      el.innerText = '';
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      hideLoginError();
+
+      const username = (document.getElementById('loginUsername').value || '').trim();
+      const password = (document.getElementById('loginPassword').value || '').trim();
+      const submitBtn = document.getElementById('loginSubmitBtn');
+
+      if (!username || !password) {
+        showLoginError('Kripya username aur password dono bharein.');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>⏳</span> Verifying...';
+
+      try {
+        if (selectedLoginRole === 'ADMIN') {
+          const digest = await sha256Hex(`nlm-auth-v1:${username}:${password}`);
+          if (digest === MASTER_AUTH_DIGEST) {
+            const session = {
+              username: username,
+              role: 'ADMIN',
+              displayName: 'Vimal Kumar',
+              canManagePersonalTenants: true,
+              expiresAt: Date.now() + SESSION_TTL_MS
+            };
+            activateSession(session);
+            return;
+          }
+
+          // Helpful check if they entered a Sub-Admin username on Master Admin tab
+          const subRes = await fetch(`${FIREBASE_BASE}/subadmins.json`).then(r => r.json()).catch(() => ({}));
+          const subList = subRes ? Object.values(subRes) : [];
+          if (subList.some(sa => (sa.username || '').toLowerCase() === username.toLowerCase())) {
+            showLoginError('Yeh Sub-Admin account hai. Kripya upar "Sub Admin" tab select karke login karein.');
+          } else {
+            showLoginError('Galat Master Admin username ya password! Kripya dobara check karein.');
+          }
+        } else {
+          const subRes = await fetch(`${FIREBASE_BASE}/subadmins.json`).then(r => r.json()).catch(() => ({}));
+          const subList = subRes ? Object.values(subRes) : [];
+          const matched = subList.find(sa =>
+            (sa.username || '').toLowerCase() === username.toLowerCase() && sa.password === password
+          );
+
+          if (!matched) {
+            showLoginError('Galat Sub-Admin username ya password! Master Admin se details check karein.');
+            return;
+          }
+          if (matched.isActive === false) {
+            showLoginError('Aapka Sub-Admin account band (deactivated) kar diya gaya hai. Master Admin se sampark karein.');
+            return;
+          }
+
+          const session = {
+            username: matched.username,
+            role: 'SUB_ADMIN',
+            subAdminId: matched.id || '',
+            displayName: matched.name || matched.username,
+            passwordSnapshot: matched.password,
+            canManagePersonalTenants: Boolean(matched.canManagePersonalTenants),
+            expiresAt: Date.now() + SESSION_TTL_MS
+          };
+          activateSession(session);
+        }
+      } catch (err) {
+        console.error(err);
+        showLoginError('Login verify nahi ho saka: ' + (err.message || 'Network error'));
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>🔐</span> Sign In Karein';
+      }
+    }
+
+    function activateSession(session) {
+      currentSession = session;
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('appShell').style.display = 'block';
+      document.body.style.paddingBottom = 'calc(env(safe-area-inset-bottom, 0px) + 75px)';
+
+      const roleLabel = session.role === 'ADMIN' ? 'Master Admin' : 'Sub Admin';
+      document.getElementById('loggedInUserBadge').innerText = `${session.displayName} • ${roleLabel}`;
+
+      // Enforce RBAC for Personal/Flats tab
+      const personalBtn = document.getElementById('wsPersonal');
+      const allBtn = document.getElementById('wsAll');
+      if (session.role !== 'ADMIN' && !session.canManagePersonalTenants) {
+        personalBtn.style.display = 'none';
+        allBtn.style.display = 'none';
+        setWorkspace('MARKET');
+      } else {
+        personalBtn.style.display = '';
+        allBtn.style.display = '';
+      }
+
+      document.getElementById('loginPassword').value = '';
+      initDynamicMonthSelector();
+      refreshData();
+    }
+
+    function handleLogout() {
+      currentSession = null;
+      localStorage.removeItem(SESSION_KEY);
+      allShops = [];
+      allTenants = [];
+      allRents = {};
+      allEchoRecords = {};
+      document.getElementById('tenantsContainer').innerHTML = '';
+      document.getElementById('appShell').style.display = 'none';
+      document.getElementById('loginScreen').style.display = 'flex';
+      document.body.style.paddingBottom = '0px';
+      showToast('Safalta-purvak Logout ho gaye! 🔒');
+    }
+
+    async function restoreSavedSession() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        if (!raw) return false;
+        const saved = JSON.parse(raw);
+        if (!saved || !saved.expiresAt || Date.now() > saved.expiresAt) {
+          localStorage.removeItem(SESSION_KEY);
+          return false;
+        }
+        if (saved.role === 'SUB_ADMIN' && saved.subAdminId) {
+          const sa = await fetch(`${FIREBASE_BASE}/subadmins/${saved.subAdminId}.json`).then(r => r.json()).catch(() => null);
+          if (!sa || sa.isActive === false || (saved.passwordSnapshot && sa.password !== saved.passwordSnapshot)) {
+            localStorage.removeItem(SESSION_KEY);
+            return false;
+          }
+          saved.canManagePersonalTenants = Boolean(sa.canManagePersonalTenants);
+        }
+        activateSession(saved);
+        return true;
+      } catch (e) {
+        localStorage.removeItem(SESSION_KEY);
+        return false;
+      }
     }
 
     function showToast(msg) {
@@ -941,6 +1326,7 @@
     }
 
     async function refreshData() {
+      if (!currentSession) return;
       const syncBtn = document.getElementById('syncBtn');
       syncBtn.classList.add('spinning');
       try {
@@ -951,10 +1337,11 @@
           fetch(`${FIREBASE_BASE}/tenant_echo.json`).then(r => r.json()).catch(() => ({}))
         ]);
 
+        const canSeePersonal = currentSession.role === 'ADMIN' || currentSession.canManagePersonalTenants;
         // Parse shops
-        allShops = shopsRes ? Object.values(shopsRes) : [];
-        // Parse tenants (filter out deleted)
-        allTenants = tenantsRes ? Object.values(tenantsRes).filter(t => !t.isDeleted) : [];
+        allShops = (shopsRes ? Object.values(shopsRes) : []).filter(s => canSeePersonal || !s.isPersonal);
+        // Parse tenants (filter out deleted & enforce personal RBAC)
+        allTenants = (tenantsRes ? Object.values(tenantsRes) : []).filter(t => !t.isDeleted && (canSeePersonal || !(t.isPersonal || t.isFlat)));
         allRents = rentsRes || {};
         allEchoRecords = echoRes || {};
 
@@ -1067,7 +1454,7 @@
         const statusClass = r.status === 'PAID' ? 'paid' : (r.isPartial ? 'partial' : 'pending');
         const statusText = r.status === 'PAID' ? 'PAID ✓' : (r.isPartial ? 'PARTIAL' : 'PENDING');
 
-        const portalUrl = `https://naseeblalmarket.web.app/portal?echo=${t.id}_${month}_${year}`;
+        const portalUrl = new URL(`./index.html?echo=${encodeURIComponent(t.id + '_' + month + '_' + year)}`, window.location.href).href;
 
         return `
           <div class="tenant-card">
@@ -1177,8 +1564,8 @@
             timestamp: Date.now(),
             action: 'COLLECT_RENT',
             details: `Collected ${formatCurrency(amount)} for ${selectedRentForCollection.tenantName} (${selectedRentForCollection.shopNumber}) - Mode: ${mode}`,
-            performedBy: 'Vimal Kumar (Web Admin)',
-            userRole: 'ADMIN'
+            performedBy: `${currentSession ? currentSession.displayName : 'Admin'} (Web)`,
+            userRole: currentSession ? currentSession.role : 'ADMIN'
           })
         });
 
@@ -1199,7 +1586,7 @@
       if (!tenant) return;
 
       const rent = getRentForTenant(tenant, month, year);
-      const portalUrl = `https://naseeblalmarket.web.app/portal?echo=${tenant.id}_${month}_${year}`;
+      const portalUrl = new URL(`./index.html?echo=${encodeURIComponent(tenant.id + '_' + month + '_' + year)}`, window.location.href).href;
 
       let msg = `*Namaskar ${tenant.name} ji,*\n`;
       msg += `Naseeb Lal Market (${tenant.shopNumber}) ka mahina *${month} ${year}* ka hisaab:\n\n`;
@@ -1374,10 +1761,14 @@
       });
     }
 
-    // Initialize on page load
-    window.addEventListener('DOMContentLoaded', () => {
-      initDynamicMonthSelector();
-      refreshData();
+    // Initialize on page load — enforce login gate
+    window.addEventListener('DOMContentLoaded', async () => {
+      document.body.style.paddingBottom = '0px';
+      const restored = await restoreSavedSession();
+      if (!restored) {
+        document.getElementById('loginScreen').style.display = 'flex';
+        document.getElementById('appShell').style.display = 'none';
+      }
     });
   </script>
 </body>
