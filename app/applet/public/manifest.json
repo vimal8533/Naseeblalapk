@@ -1,0 +1,22 @@
+{
+  "name": "Naseeb Lal Market Admin",
+  "short_name": "NLM Admin",
+  "description": "Commercial Real Estate & Billing ERP for Naseeb Lal Market",
+  "start_url": "/admin.html",
+  "display": "standalone",
+  "background_color": "#0A192F",
+  "theme_color": "#0A192F",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/market_logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/market_logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
