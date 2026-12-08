@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Naseeb Lal Market — Admin Portal (iPhone & Web)</title>
-  
-  <!-- Apple iOS Web App Meta Tags -->
+  <title>Naseeb Lal Market — Full Admin ERP (iPhone & Web)</title>
+
+  <!-- Apple iOS Web App / PWA Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="NLM Admin">
   <link rel="apple-touch-icon" href="./market_logo.png">
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#0A192F">
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+
   <style>
     :root {
       --navy-dark: #0A192F;
@@ -24,625 +24,33 @@
       --gold-primary: #D97706;
       --gold-dark: #B45309;
       --gold-light: #FEF3C7;
-      --green-status: #059669;
+      --teal: #0F766E;
+      --green: #059669;
       --green-bg: #ECFDF5;
-      --red-status: #DC2626;
+      --green-border: #A7F3D0;
+      --red: #DC2626;
       --red-bg: #FEF2F2;
-      --amber-status: #D97706;
+      --red-border: #FECACA;
+      --amber: #D97706;
       --amber-bg: #FFFBEB;
+      --amber-border: #FDE68A;
+      --blue-bg: #EFF6FF;
+      --blue-border: #BFDBFE;
       --bg-page: #F1F5F9;
       --card-bg: #FFFFFF;
-      --border-color: #E2E8F0;
+      --border: #E2E8F0;
       --text-main: #0F172A;
       --text-muted: #64748B;
     }
-    
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-    
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg-page);
       color: var(--text-main);
       min-height: 100vh;
       padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 75px);
-    }
-    
-    /* Top Navigation Bar */
-    .top-nav {
-      background: var(--navy-dark);
-      color: #FFFFFF;
-      padding: 12px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 4px 14px rgba(10, 25, 47, 0.25);
-      border-bottom: 3px solid var(--gold-primary);
-    }
-    
-    .nav-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    
-    .nav-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      background: #FFFFFF;
-      padding: 2px;
-      object-fit: contain;
-    }
-    
-    .nav-title {
-      font-size: 1rem;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-      color: #FFFFFF;
-    }
-    
-    .nav-subtitle {
-      font-size: 0.72rem;
-      color: #FDE68A;
-      font-weight: 600;
-    }
-    
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    
-    .btn-sync {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.25);
-      color: #FFFFFF;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    
-    .btn-sync.spinning #syncIcon {
-      animation: spin 1s linear infinite;
-    }
-    
-    @keyframes spin { 100% { transform: rotate(360deg); } }
-
-    /* Main Container */
-    .container {
-      max-width: 768px;
-      margin: 0 auto;
-      padding: 16px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    
-    /* Month Selector & Workspace Strip */
-    .controls-strip {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    }
-    
-    .selector-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    
-    .select-month {
-      flex: 1;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border-color);
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
-      background: #F8FAFC;
-      color: var(--navy-dark);
-      outline: none;
-    }
-    
-    .workspace-toggle {
-      display: flex;
-      background: #F1F5F9;
-      border-radius: 10px;
-      padding: 3px;
-      gap: 2px;
-    }
-    
-    .ws-btn {
-      border: none;
-      background: transparent;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    
-    .ws-btn.active {
-      background: #FFFFFF;
-      color: var(--navy-dark);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    }
-
-    /* Financial Summary Cards */
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    
-    .metric-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .metric-card::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-    }
-    
-    .metric-card.green::before { background: var(--green-status); }
-    .metric-card.red::before { background: var(--red-status); }
-    .metric-card.navy::before { background: var(--navy-primary); }
-    .metric-card.gold::before { background: var(--gold-primary); }
-    
-    .metric-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
-    }
-    
-    .metric-value {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--navy-dark);
-      line-height: 1.2;
-    }
-    
-    .metric-sub {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    /* Quick Action Buttons */
-    .quick-actions {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    
-    .btn-action {
-      background: #FFFFFF;
-      border: 1.5px solid var(--border-color);
-      border-radius: 12px;
-      padding: 11px 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.82rem;
-      color: var(--navy-dark);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-      transition: all 0.15s;
-    }
-    
-    .btn-action:active {
-      transform: scale(0.98);
-      background: #F8FAFC;
-    }
-    
-    .btn-action.gold-btn {
-      background: var(--gold-light);
-      border-color: #FDE68A;
-      color: var(--gold-dark);
-    }
-
-    /* Search Bar */
-    .search-box {
-      position: relative;
-    }
-    
-    .search-input {
-      width: 100%;
-      padding: 11px 14px 11px 36px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border-color);
-      background: var(--card-bg);
-      font-family: inherit;
-      font-size: 0.88rem;
-      color: var(--text-main);
-      outline: none;
-    }
-    
-    .search-input:focus {
-      border-color: var(--navy-primary);
-    }
-    
-    .search-icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 0.95rem;
-      color: var(--text-muted);
-    }
-
-    /* Tenant Cards List */
-    .tenants-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    
-    .tenant-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-    }
-    
-    .t-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    
-    .t-avatar-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-    }
-    
-    .t-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--navy-dark);
-      color: #FDE68A;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-    
-    .t-avatar.flat {
-      background: #0F766E;
-      color: #FFFFFF;
-    }
-    
-    .t-name-box {
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    
-    .t-business {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--navy-dark);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    
-    .t-person {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-    
-    .t-badge-status {
-      padding: 4px 9px;
-      border-radius: 8px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-    
-    .t-badge-status.paid {
-      background: var(--green-bg);
-      color: var(--green-status);
-      border: 1px solid #A7F3D0;
-    }
-    
-    .t-badge-status.partial {
-      background: var(--amber-bg);
-      color: var(--amber-status);
-      border: 1px solid #FDE68A;
-    }
-    
-    .t-badge-status.pending {
-      background: var(--red-bg);
-      color: var(--red-status);
-      border: 1px solid #FECACA;
-    }
-
-    /* Due Details Strip */
-    .due-breakdown {
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      border-radius: 10px;
-      padding: 8px 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    
-    .due-item {
-      display: flex;
-      flex-direction: column;
-    }
-    
-    .due-item-lbl {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-    
-    .due-item-val {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--navy-dark);
-    }
-    
-    .due-item-val.red {
-      color: var(--red-status);
-    }
-    
-    .due-item-val.green {
-      color: var(--green-status);
-    }
-
-    /* Card Action Buttons */
-    .t-actions-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 2px;
-    }
-    
-    .btn-t-action {
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 7px 4px;
-      background: #FFFFFF;
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      color: var(--navy-dark);
-      transition: all 0.15s;
-    }
-    
-    .btn-t-action:active {
-      transform: scale(0.97);
-    }
-    
-    .btn-t-action.wa {
-      background: #DCFCE7;
-      border-color: #86EFAC;
-      color: #15803D;
-    }
-    
-    .btn-t-action.collect {
-      background: var(--navy-dark);
-      color: #FFFFFF;
-      border-color: var(--navy-dark);
-    }
-    
-    .btn-t-action.portal {
-      background: #EFF6FF;
-      border-color: #BFDBFE;
-      color: var(--navy-primary);
-    }
-
-    /* Modal / Popups */
-    .modal-backdrop {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(10, 25, 47, 0.6);
-      backdrop-filter: blur(4px);
-      z-index: 200;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    
-    .modal-card {
-      background: #FFFFFF;
-      width: 100%;
-      max-width: 480px;
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-    
-    .modal-title {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--navy-dark);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    
-    .form-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-    
-    .form-input {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border-color);
-      font-family: inherit;
-      font-size: 0.9rem;
-      outline: none;
-    }
-    
-    .form-input:focus {
-      border-color: var(--navy-primary);
-    }
-    
-    .btn-primary {
-      background: var(--navy-dark);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 10px;
-      padding: 12px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    
-    .btn-primary.gold {
-      background: var(--gold-primary);
-      color: #FFFFFF;
-    }
-
-    /* Bottom iOS-Friendly Navigation */
-    .bottom-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #FFFFFF;
-      border-top: 1px solid var(--border-color);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 12px calc(env(safe-area-inset-bottom, 0px) + 8px);
-      z-index: 100;
-      box-shadow: 0 -4px 14px rgba(0,0,0,0.05);
-    }
-    
-    .bottom-tab {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    
-    .bottom-tab.active {
-      color: var(--navy-dark);
-    }
-    
-    .bottom-tab-icon {
-      font-size: 1.25rem;
-    }
-
-    /* iOS Add to Home Banner */
-    .ios-banner {
-      background: #EFF6FF;
-      border: 1px solid #BFDBFE;
-      border-radius: 12px;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.78rem;
-      color: #1E3A8A;
-      line-height: 1.4;
-    }
-    
-    .toast {
-      position: fixed;
-      bottom: 85px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(10, 25, 47, 0.95);
-      color: #FFFFFF;
-      padding: 10px 18px;
-      border-radius: 30px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      z-index: 300;
-      display: none;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
     }
 
     /* ==================== SECURE LOGIN SCREEN ==================== */
@@ -665,114 +73,64 @@
       border-top: 5px solid var(--gold-primary);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 15px;
     }
 
-    .login-header {
-      text-align: center;
+    .login-header { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .login-logo { width: 64px; height: 64px; border-radius: 16px; object-fit: contain; background: #FFFBEB; border: 2px solid #FDE68A; padding: 5px; }
+    .login-title { font-size: 1.25rem; font-weight: 800; color: var(--navy-dark); letter-spacing: -0.3px; }
+    .login-subtitle { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
+
+    .role-tabs { display: grid; grid-template-columns: 1fr 1fr; background: #F1F5F9; padding: 4px; border-radius: 12px; gap: 4px; }
+    .role-tab { border: none; background: transparent; padding: 9px 8px; border-radius: 9px; font-family: inherit; font-size: 0.82rem; font-weight: 700; color: var(--text-muted); cursor: pointer; }
+    .role-tab.active { background: var(--navy-dark); color: #FDE68A; box-shadow: 0 2px 8px rgba(10, 25, 47, 0.2); }
+
+    .password-wrap { position: relative; display: flex; align-items: center; }
+    .password-wrap .form-input { width: 100%; padding-right: 42px; }
+    .btn-eye { position: absolute; right: 10px; border: none; background: transparent; cursor: pointer; font-size: 1rem; color: var(--text-muted); padding: 4px; }
+
+    .login-error { display: none; background: var(--red-bg); border: 1px solid var(--red-border); color: var(--red); border-radius: 10px; padding: 9px 12px; font-size: 0.78rem; font-weight: 600; line-height: 1.4; }
+    .login-footer-link { text-align: center; margin-top: 2px; }
+    .login-footer-link a { font-size: 0.78rem; font-weight: 700; color: var(--navy-primary); text-decoration: none; }
+
+    /* ==================== APP SHELL ==================== */
+    #appShell { display: none; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 84px); }
+
+    .top-nav {
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      padding: 11px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      box-shadow: 0 4px 14px rgba(10, 25, 47, 0.25);
+      border-bottom: 3px solid var(--gold-primary);
     }
 
-    .login-logo {
-      width: 64px;
-      height: 64px;
-      border-radius: 16px;
-      object-fit: contain;
-      background: #FFFBEB;
-      border: 2px solid #FDE68A;
-      padding: 5px;
-      margin-bottom: 4px;
-    }
+    .nav-brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .nav-logo { width: 36px; height: 36px; border-radius: 9px; background: #FFFFFF; padding: 2px; object-fit: contain; flex-shrink: 0; }
+    .nav-title { font-size: 0.96rem; font-weight: 800; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-subtitle { font-size: 0.7rem; color: #FDE68A; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
-    .login-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--navy-dark);
-      letter-spacing: -0.3px;
-    }
-
-    .login-subtitle {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .role-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #F1F5F9;
-      padding: 4px;
-      border-radius: 12px;
+    .btn-sync {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #FFFFFF;
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
       gap: 4px;
     }
-
-    .role-tab {
-      border: none;
-      background: transparent;
-      padding: 9px 8px;
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .role-tab.active {
-      background: var(--navy-dark);
-      color: #FDE68A;
-      box-shadow: 0 2px 8px rgba(10, 25, 47, 0.2);
-    }
-
-    .password-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .password-wrap .form-input {
-      width: 100%;
-      padding-right: 42px;
-    }
-
-    .btn-eye {
-      position: absolute;
-      right: 10px;
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      font-size: 1rem;
-      color: var(--text-muted);
-      padding: 4px;
-    }
-
-    .login-error {
-      display: none;
-      background: var(--red-bg);
-      border: 1px solid #FECACA;
-      color: var(--red-status);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      line-height: 1.4;
-    }
-
-    .login-footer-link {
-      text-align: center;
-      margin-top: 2px;
-    }
-
-    .login-footer-link a {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--navy-primary);
-      text-decoration: none;
-    }
+    .btn-sync.spinning #syncIcon { animation: spin 1s linear infinite; display: inline-block; }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
 
     .btn-logout {
       background: rgba(220, 38, 38, 0.22);
@@ -780,7 +138,7 @@
       color: #FECACA;
       border-radius: 8px;
       padding: 6px 9px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -788,8 +146,391 @@
       gap: 4px;
     }
 
-    #appShell {
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .tab-pane { display: none; flex-direction: column; gap: 13px; }
+    .tab-pane.active { display: flex; }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title { font-size: 1rem; font-weight: 800; color: var(--navy-dark); }
+    .section-sub { font-size: 0.74rem; color: var(--text-muted); font-weight: 500; }
+
+    .selector-row { display: flex; align-items: center; gap: 8px; }
+    .select-month {
+      flex: 1;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: #F8FAFC;
+      color: var(--navy-dark);
+      outline: none;
+    }
+    .btn-today {
+      background: var(--gold-light);
+      border: 1px solid var(--amber-border);
+      color: var(--gold-dark);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .workspace-toggle { display: flex; background: #F1F5F9; border-radius: 10px; padding: 3px; gap: 3px; }
+    .ws-btn { flex: 1; border: none; background: transparent; padding: 7px 8px; border-radius: 8px; font-family: inherit; font-size: 0.76rem; font-weight: 700; color: var(--text-muted); cursor: pointer; }
+    .ws-btn.active { background: #FFFFFF; color: var(--navy-dark); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+
+    /* Metrics Grid */
+    .metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .metric-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      position: relative;
+      overflow: hidden;
+    }
+    .metric-card.clickable { cursor: pointer; }
+    .metric-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+    .metric-card.green::before { background: var(--green); }
+    .metric-card.red::before { background: var(--red); }
+    .metric-card.navy::before { background: var(--navy-primary); }
+    .metric-card.gold::before { background: var(--gold-primary); }
+    .metric-label { font-size: 0.69rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.3px; text-transform: uppercase; }
+    .metric-value { font-size: 1.32rem; font-weight: 800; color: var(--navy-dark); line-height: 1.2; }
+    .metric-sub { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; }
+
+    /* Quick Actions Grid */
+    .quick-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 600px) { .quick-actions { grid-template-columns: repeat(4, 1fr); } }
+
+    .btn-action {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: var(--navy-dark);
+      transition: transform 0.12s;
+    }
+    .btn-action:active { transform: scale(0.97); }
+    .btn-action.gold-btn { background: var(--gold-light); border-color: var(--amber-border); color: var(--gold-dark); }
+    .btn-action.navy-btn { background: var(--navy-dark); border-color: var(--navy-dark); color: #FFFFFF; }
+    .btn-action.green-btn { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+    .btn-action.blue-btn { background: var(--blue-bg); border-color: var(--blue-border); color: var(--navy-primary); }
+
+    /* Filter Chips */
+    .chips-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .chips-row::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-muted);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip.active { background: var(--navy-dark); color: #FDE68A; border-color: var(--navy-dark); }
+
+    /* Search Bar */
+    .search-box { position: relative; }
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 36px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      font-family: inherit;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--navy-primary); }
+    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 0.92rem; color: var(--text-muted); }
+
+    /* List Cards */
+    .cards-list { display: flex; flex-direction: column; gap: 11px; }
+    .item-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .avatar-row { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--navy-dark); color: #FDE68A;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; font-weight: 800; flex-shrink: 0;
+    }
+    .avatar.flat { background: var(--teal); color: #FFFFFF; }
+    .avatar.vacant { background: #E2E8F0; color: #475569; }
+
+    .title-box { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+    .title-main { font-size: 0.94rem; font-weight: 800; color: var(--navy-dark); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .title-sub { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+
+    .badge {
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .badge.paid { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+    .badge.partial { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .badge.pending { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+    .badge.navy { background: var(--blue-bg); color: var(--navy-primary); border: 1px solid var(--blue-border); }
+    .badge.muted { background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; }
+
+    .echo-banner {
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .echo-banner.claim { background: #FEF3C7; border: 1px solid #F59E0B; color: #92400E; }
+    .echo-banner.promise { background: #EFF6FF; border: 1px solid #93C5FD; color: #1E40AF; }
+
+    .ledger-strip {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .ledger-cell { display: flex; flex-direction: column; }
+    .ledger-lbl { font-size: 0.65rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .ledger-val { font-size: 0.88rem; font-weight: 800; color: var(--navy-dark); }
+    .ledger-val.green { color: var(--green); }
+    .ledger-val.red { color: var(--red); }
+
+    .meta-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .meta-tag { font-size: 0.7rem; font-weight: 600; background: #F1F5F9; color: #334155; padding: 3px 7px; border-radius: 6px; }
+    .meta-tag.elec { background: #FEF3C7; color: #92400E; }
+    .meta-tag.tax { background: #EDE9FE; color: #5B21B6; }
+    .meta-tag.due { background: #FEF2F2; color: #B91C1C; }
+
+    .actions-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .actions-row.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .actions-row.cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+    .btn-sm {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 4px;
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.71rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--navy-dark);
+      text-decoration: none;
+    }
+    .btn-sm.primary { background: var(--navy-dark); color: #FFFFFF; border-color: var(--navy-dark); }
+    .btn-sm.wa { background: #DCFCE7; border-color: #86EFAC; color: #15803D; }
+    .btn-sm.amber { background: var(--amber-bg); border-color: var(--amber-border); color: var(--gold-dark); }
+    .btn-sm.blue { background: var(--blue-bg); border-color: var(--blue-border); color: var(--navy-primary); }
+    .btn-sm.danger { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
+
+    /* Forms & Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 25, 47, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 250;
       display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-card {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-title { font-size: 1.05rem; font-weight: 800; color: var(--navy-dark); display: flex; align-items: center; justify-content: space-between; }
+    .btn-close { border: none; background: #F1F5F9; width: 30px; height: 30px; border-radius: 50%; font-size: 0.95rem; cursor: pointer; color: var(--navy-dark); }
+
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-label { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); }
+    .form-input {
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      background: #FFFFFF;
+      outline: none;
+    }
+    .form-input:focus { border-color: var(--navy-primary); }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn-primary.gold { background: var(--gold-primary); }
+    .btn-primary.green { background: var(--green); }
+    .btn-primary.danger { background: var(--red); }
+
+    /* Bottom Navigation */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 7px 6px calc(env(safe-area-inset-bottom, 0px) + 7px);
+      z-index: 100;
+      box-shadow: 0 -4px 14px rgba(0,0,0,0.06);
+    }
+    .bottom-tab {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 3px 0;
+    }
+    .bottom-tab.active { color: var(--navy-dark); }
+    .bottom-tab.active .bottom-tab-icon { transform: scale(1.1); }
+    .bottom-tab-icon { font-size: 1.2rem; transition: transform 0.15s; }
+
+    .ios-banner {
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.76rem;
+      color: var(--navy-primary);
+      line-height: 1.4;
+    }
+
+    .empty-state { text-align: center; padding: 28px 16px; color: var(--text-muted); font-size: 0.85rem; background: #FFFFFF; border-radius: 14px; border: 1px dashed #CBD5E1; }
+
+    .toast {
+      position: fixed;
+      bottom: 86px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(10, 25, 47, 0.96);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      z-index: 400;
+      display: none;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
     }
   </style>
 </head>
@@ -801,16 +542,12 @@
       <div class="login-header">
         <img src="./market_logo.png" alt="Naseeb Lal Market" class="login-logo" onerror="this.style.display='none'">
         <div class="login-title">NASEEB LAL MARKET</div>
-        <div class="login-subtitle">🔐 Admin & Sub-Admin Secure Portal</div>
+        <div class="login-subtitle">🔐 Master Admin & Sub-Admin Secure Portal</div>
       </div>
 
       <div class="role-tabs">
-        <button type="button" class="role-tab active" id="roleTabAdmin" onclick="selectLoginRole('ADMIN')">
-          🛡️ Master Admin
-        </button>
-        <button type="button" class="role-tab" id="roleTabSubAdmin" onclick="selectLoginRole('SUB_ADMIN')">
-          👤 Sub Admin
-        </button>
+        <button type="button" class="role-tab active" id="roleTabAdmin" onclick="selectLoginRole('ADMIN')">🛡️ Master Admin</button>
+        <button type="button" class="role-tab" id="roleTabSubAdmin" onclick="selectLoginRole('SUB_ADMIN')">👤 Sub Admin</button>
       </div>
 
       <div id="loginError" class="login-error"></div>
@@ -828,9 +565,7 @@
         </div>
       </div>
 
-      <button type="submit" class="btn-primary" id="loginSubmitBtn">
-        <span>🔐</span> Sign In Karein
-      </button>
+      <button type="submit" class="btn-primary" id="loginSubmitBtn"><span>🔐</span> Sign In Karein</button>
 
       <div class="login-footer-link">
         <a href="./index.html">🌐 Kirayedaar hain? Apna Bill Portal yaha kholein →</a>
@@ -841,284 +576,668 @@
   <!-- ==================== AUTHENTICATED APP SHELL ==================== -->
   <div id="appShell">
 
-  <!-- Top Sticky Navigation Bar -->
-  <header class="top-nav">
-    <div class="nav-brand">
-      <img src="./market_logo.png" alt="Logo" class="nav-logo" onerror="this.style.display='none'">
-      <div>
-        <div class="nav-title">Naseeb Lal Market</div>
-        <div class="nav-subtitle" id="loggedInUserBadge">Commercial ERP • iPhone & Web</div>
-      </div>
-    </div>
-    <div class="nav-actions">
-      <button class="btn-sync" id="syncBtn" onclick="refreshData()">
-        <span id="syncIcon">🔄</span> Sync
-      </button>
-      <button class="btn-logout" onclick="handleLogout()" title="Logout">
-        <span>🚪</span> Logout
-      </button>
-    </div>
-  </header>
-
-  <!-- Main Container -->
-  <main class="container">
-
-    <!-- iOS Add to Home Screen Prompt (Helpful on iPhone) -->
-    <div class="ios-banner" id="iosPrompt" style="display:none;">
-      <span style="font-size: 1.3rem;">📲</span>
-      <div>
-        <strong>iPhone me App jaisa chalayein:</strong> Safari me neeche <strong>Share ⬆️</strong> button dabakar <strong>"Add to Home Screen"</strong> par click karein!
-      </div>
-      <button style="border:none; background:transparent; font-size:1.1rem; cursor:pointer;" onclick="document.getElementById('iosPrompt').style.display='none'">✕</button>
-    </div>
-
-    <!-- Month & Workspace Strip -->
-    <div class="controls-strip">
-      <div class="selector-row">
-        <label for="monthSelect" style="font-size:0.75rem; font-weight:700; color:var(--text-muted);">MONTH:</label>
-        <select id="monthSelect" class="select-month" onchange="onMonthYearChange()">
-          <option value="January_2026">January 2026</option>
-          <option value="February_2026">February 2026</option>
-          <option value="March_2026">March 2026</option>
-          <option value="April_2026">April 2026</option>
-          <option value="May_2026">May 2026</option>
-          <option value="June_2026">June 2026</option>
-          <option value="July_2026">July 2026</option>
-          <option value="August_2026">August 2026</option>
-          <option value="September_2026">September 2026</option>
-          <option value="October_2026" selected>October 2026 (Active)</option>
-          <option value="November_2026">November 2026</option>
-          <option value="December_2026">December 2026</option>
-        </select>
-      </div>
-      
-      <div class="workspace-toggle">
-        <button class="ws-btn active" id="wsAll" onclick="setWorkspace('ALL')">All Units</button>
-        <button class="ws-btn" id="wsMarket" onclick="setWorkspace('MARKET')">Shops (Market)</button>
-        <button class="ws-btn" id="wsPersonal" onclick="setWorkspace('PERSONAL')">Flats (Personal)</button>
-      </div>
-    </div>
-
-    <!-- Financial Summary Cards -->
-    <div class="metrics-grid">
-      <div class="metric-card green">
-        <div class="metric-label">Total Collected</div>
-        <div class="metric-value" id="statCollected">₹0</div>
-        <div class="metric-sub" id="statPaidCount">0 Tenants Paid</div>
-      </div>
-      <div class="metric-card red">
-        <div class="metric-label">Remaining Dues</div>
-        <div class="metric-value" id="statDues">₹0</div>
-        <div class="metric-sub" id="statPendingCount">0 Pending</div>
-      </div>
-      <div class="metric-card navy">
-        <div class="metric-label">Active Tenants</div>
-        <div class="metric-value" id="statTenants">0</div>
-        <div class="metric-sub">Commercial & Flats</div>
-      </div>
-      <div class="metric-card gold">
-        <div class="metric-label">Total Units</div>
-        <div class="metric-value" id="statShops">0</div>
-        <div class="metric-sub" id="statOccupancy">0% Occupied</div>
-      </div>
-    </div>
-
-    <!-- Quick Action Buttons -->
-    <div class="quick-actions">
-      <button class="btn-action gold-btn" onclick="openBatchMeterModal()">
-        <span>⚡</span> Batch Meter Entry
-      </button>
-      <button class="btn-action" onclick="openAddTenantModal()">
-        <span>➕</span> Naya Tenant Jodein
-      </button>
-    </div>
-
-    <!-- Search Input -->
-    <div class="search-box">
-      <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" class="search-input" placeholder="Dukan no. ya Kirayedaar ka naam khojein..." oninput="renderTenants()">
-    </div>
-
-    <!-- Tenants Ledger Cards List -->
-    <div class="tenants-list" id="tenantsContainer">
-      <div style="text-align:center; padding:30px; color:var(--text-muted); font-size:0.9rem;">
-        Data load ho raha hai...
-      </div>
-    </div>
-
-  </main>
-
-  <!-- Bottom Navigation Bar for iOS & Web -->
-  <nav class="bottom-bar">
-    <button class="bottom-tab active" onclick="window.scrollTo({top:0, behavior:'smooth'})">
-      <span class="bottom-tab-icon">📊</span>
-      <span>Dashboard</span>
-    </button>
-    <button class="bottom-tab" onclick="openAddTenantModal()">
-      <span class="bottom-tab-icon">➕</span>
-      <span>Add Tenant</span>
-    </button>
-    <button class="bottom-tab" onclick="openBatchMeterModal()">
-      <span class="bottom-tab-icon">⚡</span>
-      <span>Electricity</span>
-    </button>
-    <a href="./index.html" class="bottom-tab" style="text-decoration:none;">
-      <span class="bottom-tab-icon">🌐</span>
-      <span>Portal</span>
-    </a>
-    <a href="./Naseeb_Lal_Market_Complete_Documentation.pdf" download class="bottom-tab" style="text-decoration:none;">
-      <span class="bottom-tab-icon">📄</span>
-      <span>PDF Doc</span>
-    </a>
-  </nav>
-
-  <!-- Modal: Collect Rent (Full or Partial) -->
-  <div class="modal-backdrop" id="collectModal">
-    <div class="modal-card">
-      <div class="modal-title">
-        <span id="colTitle">Kiraya Jama Karein</span>
-        <button style="border:none; background:transparent; font-size:1.2rem; cursor:pointer;" onclick="closeModal('collectModal')">✕</button>
-      </div>
-      
-      <div style="background:#F8FAFC; padding:10px; border-radius:10px; font-size:0.82rem; color:var(--navy-dark); line-height:1.4;" id="colDueInfo">
-        Kul Baaki: ₹0
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Jama Kiye Gaye Rupaye (Amount Paid):</label>
-        <input type="number" id="colAmount" class="form-input" placeholder="e.g. 5000">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Payment Mode:</label>
-        <select id="colMode" class="form-input">
-          <option value="CASH">Cash (Nakad)</option>
-          <option value="UPI">UPI / PhonePe / GPay</option>
-          <option value="BANK_TRANSFER">Bank Transfer / NEFT</option>
-          <option value="CHEQUE">Cheque</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Receipt / Transaction Reference (Optional):</label>
-        <input type="text" id="colRef" class="form-input" placeholder="e.g. UTR-12938491823">
-      </div>
-
-      <button class="btn-primary" onclick="submitRentPayment()">
-        <span>✓</span> Payment Save Karein & Sync
-      </button>
-    </div>
-  </div>
-
-  <!-- Modal: Batch Electricity Meter Readings -->
-  <div class="modal-backdrop" id="meterModal">
-    <div class="modal-card">
-      <div class="modal-title">
-        <span>⚡ Batch Electricity Readings</span>
-        <button style="border:none; background:transparent; font-size:1.2rem; cursor:pointer;" onclick="closeModal('meterModal')">✕</button>
-      </div>
-      
-      <div style="font-size:0.78rem; color:var(--text-muted);">
-        Har dukan ka current meter reading daalein (Rate: ₹10/unit).
-      </div>
-
-      <div id="meterList" style="display:flex; flex-direction:column; gap:10px; max-height:55vh; overflow-y:auto;">
-        <!-- Filled by JS -->
-      </div>
-
-      <button class="btn-primary gold" onclick="submitBatchMeters()">
-        <span>⚡</span> Sabhi Readings Save Karein
-      </button>
-    </div>
-  </div>
-
-  <!-- Modal: Add New Tenant -->
-  <div class="modal-backdrop" id="addTenantModal">
-    <div class="modal-card">
-      <div class="modal-title">
-        <span>➕ Naya Kirayedaar Jodein</span>
-        <button style="border:none; background:transparent; font-size:1.2rem; cursor:pointer;" onclick="closeModal('addTenantModal')">✕</button>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Kirayedaar Ka Naam (Legal Name):</label>
-        <input type="text" id="addName" class="form-input" placeholder="e.g. Rajesh Kumar">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Dukan / Board Name (Business Trade):</label>
-        <input type="text" id="addBusiness" class="form-input" placeholder="e.g. Kumar Garments">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Mobile Number (WhatsApp):</label>
-        <input type="tel" id="addPhone" class="form-input" placeholder="e.g. 9876543210">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Assigned Shop / Flat No:</label>
-        <input type="text" id="addShopNum" class="form-input" placeholder="e.g. Shop 12 ya Flat 201">
-      </div>
-
-      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-        <div class="form-group">
-          <label class="form-label">Monthly Rent (₹):</label>
-          <input type="number" id="addRent" class="form-input" placeholder="e.g. 8000">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Advance Deposit (₹):</label>
-          <input type="number" id="addDeposit" class="form-input" placeholder="e.g. 20000">
+    <!-- Top Sticky Bar -->
+    <header class="top-nav">
+      <div class="nav-brand">
+        <img src="./market_logo.png" alt="Logo" class="nav-logo" onerror="this.style.display='none'">
+        <div style="min-width:0;">
+          <div class="nav-title">Naseeb Lal Market</div>
+          <div class="nav-subtitle" id="loggedInUserBadge">Commercial ERP • Live Sync</div>
         </div>
       </div>
+      <div class="nav-actions">
+        <button class="btn-sync" id="syncBtn" onclick="refreshData()"><span id="syncIcon">🔄</span> Sync</button>
+        <button class="btn-logout" onclick="handleLogout()"><span>🚪</span> Logout</button>
+      </div>
+    </header>
 
-      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-        <div class="form-group">
-          <label class="form-label">Type:</label>
-          <select id="addType" class="form-input">
-            <option value="MARKET">Commercial Shop</option>
-            <option value="PERSONAL">Residential Flat</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Increment % / Year:</label>
-          <input type="number" id="addInc" class="form-input" value="5" placeholder="5">
-        </div>
+    <main class="container">
+
+      <!-- iOS Install Banner -->
+      <div class="ios-banner" id="iosPrompt" style="display:none;">
+        <span style="font-size:1.25rem;">📲</span>
+        <div><strong>iPhone me App jaisa chalayein:</strong> Safari me neeche <strong>Share ⬆️</strong> dabakar <strong>"Add to Home Screen"</strong> karein!</div>
+        <button style="border:none;background:transparent;font-size:1rem;cursor:pointer;" onclick="this.parentElement.style.display='none'">✕</button>
       </div>
 
-      <button class="btn-primary" onclick="submitAddTenant()">
-        <span>✓</span> Tenant Save Karein & Cloud Sync
+      <!-- ==================== TAB 1: DASHBOARD ==================== -->
+      <section class="tab-pane active" id="tab-dashboard">
+        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="selector-row">
+            <select id="monthSelect" class="select-month" onchange="onMonthYearChange()"></select>
+            <button class="btn-today" onclick="jumpToCurrentMonth()">⚡ Aaj Ka Mahina</button>
+          </div>
+          <div class="workspace-toggle">
+            <button class="ws-btn active" id="wsMarket" onclick="setWorkspace('MARKET')">🏪 Market Shops</button>
+            <button class="ws-btn" id="wsPersonal" onclick="setWorkspace('PERSONAL')">🏠 Personal Flats</button>
+            <button class="ws-btn" id="wsAll" onclick="setWorkspace('ALL')">📋 All</button>
+          </div>
+        </div>
+
+        <!-- KPI Metrics -->
+        <div class="metrics-grid">
+          <div class="metric-card green">
+            <div class="metric-label">Total Collected</div>
+            <div class="metric-value" id="statCollected">₹0</div>
+            <div class="metric-sub" id="statPaidCount">0 Paid</div>
+          </div>
+          <div class="metric-card red clickable" onclick="openDuesBreakdownModal()">
+            <div class="metric-label">Kul Baaki Dues ↗</div>
+            <div class="metric-value" id="statDues">₹0</div>
+            <div class="metric-sub" id="statPendingCount">Tap for breakdown</div>
+          </div>
+          <div class="metric-card navy">
+            <div class="metric-label">Active Tenants</div>
+            <div class="metric-value" id="statTenants">0</div>
+            <div class="metric-sub" id="statClaimCount">0 Claims Pending</div>
+          </div>
+          <div class="metric-card gold">
+            <div class="metric-label">Shops Occupancy</div>
+            <div class="metric-value" id="statShops">0/0</div>
+            <div class="metric-sub" id="statOccupancy">0% Occupied</div>
+          </div>
+        </div>
+
+        <!-- Quick Tools -->
+        <div class="quick-actions">
+          <button class="btn-action gold-btn" onclick="openBatchMeterModal()">⚡ Batch Meter</button>
+          <button class="btn-action green-btn" onclick="exportMonthlyCsv()">📊 Excel CSV</button>
+          <button class="btn-action blue-btn" onclick="openNoticeModal()">📢 Notices (<span id="noticeCountBadge">0</span>)</button>
+          <button class="btn-action" onclick="openActivityLogModal()">📜 Audit Log</button>
+        </div>
+
+        <!-- Filter Chips -->
+        <div class="chips-row">
+          <button class="chip active" id="dashFilterAll" onclick="setDashFilter('ALL')">Sabhi</button>
+          <button class="chip" id="dashFilterPending" onclick="setDashFilter('PENDING')">🔴 Pending</button>
+          <button class="chip" id="dashFilterPartial" onclick="setDashFilter('PARTIAL')">🟡 Partial</button>
+          <button class="chip" id="dashFilterPaid" onclick="setDashFilter('PAID')">🟢 Paid</button>
+          <button class="chip" id="dashFilterEcho" onclick="setDashFilter('ECHO')">🛡️ Claim / Promise</button>
+        </div>
+
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="dashSearchInput" class="search-input" placeholder="Shop no., business ya kirayedaar khojein..." oninput="renderDashboard()">
+        </div>
+
+        <div class="cards-list" id="dashboardList">
+          <div class="empty-state">Data sync ho raha hai...</div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: SHOPS ==================== -->
+      <section class="tab-pane" id="tab-shops">
+        <div class="section-header">
+          <div>
+            <div class="section-title">🏪 Shops & Units Registry</div>
+            <div class="section-sub" id="shopsSummaryText">0 Total • 0 Occupied • 0 Vacant</div>
+          </div>
+          <button class="btn-action navy-btn master-only" onclick="openShopModal(null)">➕ Add Shop</button>
+        </div>
+
+        <div class="chips-row">
+          <button class="chip active" id="shopFilterAll" onclick="setShopFilter('ALL')">All</button>
+          <button class="chip" id="shopFilterOccupied" onclick="setShopFilter('OCCUPIED')">🟢 Occupied</button>
+          <button class="chip" id="shopFilterVacant" onclick="setShopFilter('VACANT')">⚪ Vacant</button>
+        </div>
+
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="shopSearchInput" class="search-input" placeholder="Shop number, floor ya meter search karein..." oninput="renderShops()">
+        </div>
+
+        <div class="cards-list" id="shopsList"></div>
+      </section>
+
+      <!-- ==================== TAB 3: TENANTS ==================== -->
+      <section class="tab-pane" id="tab-tenants">
+        <div class="section-header">
+          <div>
+            <div class="section-title">👥 Active Tenants</div>
+            <div class="section-sub" id="tenantsSummaryText">0 Active Tenants</div>
+          </div>
+          <button class="btn-action navy-btn" onclick="openTenantModal(null)">➕ Add Tenant</button>
+        </div>
+
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="tenantSearchInput" class="search-input" placeholder="Naam, shop, business ya mobile search karein..." oninput="renderTenantsTab()">
+        </div>
+
+        <div class="cards-list" id="tenantsTabList"></div>
+      </section>
+
+      <!-- ==================== TAB 4: SUB-ADMINS (MASTER ONLY) ==================== -->
+      <section class="tab-pane" id="tab-subadmins">
+        <div class="section-header">
+          <div>
+            <div class="section-title">🛡️ Sub-Admins Management</div>
+            <div class="section-sub">Master Admin Control • Roles & Passwords</div>
+          </div>
+          <button class="btn-action navy-btn" onclick="openSubAdminModal(null)">➕ Add Sub-Admin</button>
+        </div>
+
+        <div class="cards-list" id="subAdminsList"></div>
+      </section>
+
+      <!-- ==================== TAB 5: PROFILE & HUB ==================== -->
+      <section class="tab-pane" id="tab-profile">
+        <!-- Admin Identity Card -->
+        <div class="card" style="background:linear-gradient(135deg,#0A192F,#1E3A8A);color:#FFFFFF;border:none;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:50px;height:50px;border-radius:14px;background:rgba(253,230,138,0.18);border:1.5px solid #FDE68A;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">🛡️</div>
+            <div style="flex:1;">
+              <div style="font-size:1.05rem;font-weight:800;" id="profileName">Vimal Kumar</div>
+              <div style="font-size:0.78rem;color:#FDE68A;font-weight:700;" id="profileRole">Master Administrator</div>
+              <div style="font-size:0.72rem;color:#CBD5E1;" id="profileMeta">Firebase Realtime Sync Connected ●</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shop-wise Tenant Echo Portals Hub -->
+        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="section-header">
+            <div>
+              <div class="section-title">🌐 Tenant Echo & Shop-wise Portals</div>
+              <div class="section-sub">Har dukan ka dedicated online bill & self-service link</div>
+            </div>
+          </div>
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="portalHubSearch" class="search-input" placeholder="Shop ya kirayedaar ka link khojein..." oninput="renderPortalHub()">
+          </div>
+          <div id="portalHubList" style="display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto;"></div>
+        </div>
+
+        <!-- PMC Municipal Tax Clearance -->
+        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="section-header">
+            <div>
+              <div class="section-title">🏛️ PMC Municipal Property Tax</div>
+              <div class="section-sub">Financial year wise PMC tax clearance records</div>
+            </div>
+            <button class="btn-sm primary" onclick="openPmcTaxModal()">+ Record Tax</button>
+          </div>
+          <div id="pmcTaxList" style="display:flex;flex-direction:column;gap:7px;"></div>
+        </div>
+
+        <!-- Master Only: Deleted / Archived Tenants Box -->
+        <div class="card master-only" style="background:#FEF2F2;border-color:#FECACA;display:flex;flex-direction:column;gap:10px;">
+          <div class="section-header">
+            <div>
+              <div class="section-title" style="color:#991B1B;">📦 Deleted & Exited Tenants Archive</div>
+              <div class="section-sub" style="color:#B91C1C;" id="archivedCountText">0 Archived Tenants</div>
+            </div>
+            <button class="btn-sm danger" onclick="openArchiveModal()">Open Archive</button>
+          </div>
+        </div>
+
+        <!-- Documentation & Tools -->
+        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="section-title">📄 Documentation & Quick Links</div>
+          <div class="actions-row cols-2">
+            <a href="./Naseeb_Lal_Market_Complete_Documentation.pdf" download class="btn-primary">📥 Download PDF</a>
+            <a href="./project_docs.html" target="_blank" class="btn-primary gold">📑 Architecture Docs</a>
+          </div>
+          <button class="btn-primary danger" onclick="handleLogout()">🚪 Sign Out / Logout</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Exact match to Android 5-tab bar) -->
+    <nav class="bottom-bar">
+      <button class="bottom-tab active" id="nav-dashboard" onclick="switchTab('dashboard')">
+        <span class="bottom-tab-icon">📊</span><span>Dashboard</span>
       </button>
+      <button class="bottom-tab" id="nav-shops" onclick="switchTab('shops')">
+        <span class="bottom-tab-icon">🏪</span><span>Shops</span>
+      </button>
+      <button class="bottom-tab" id="nav-tenants" onclick="switchTab('tenants')">
+        <span class="bottom-tab-icon">👥</span><span>Tenants</span>
+      </button>
+      <button class="bottom-tab master-only" id="nav-subadmins" onclick="switchTab('subadmins')">
+        <span class="bottom-tab-icon">🛡️</span><span>Admins</span>
+      </button>
+      <button class="bottom-tab" id="nav-profile" onclick="switchTab('profile')">
+        <span class="bottom-tab-icon">👤</span><span>Profile</span>
+      </button>
+    </nav>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- Modal 1: Collect Rent -->
+    <div class="modal-backdrop" id="collectModal">
+      <div class="modal-card">
+        <div class="modal-title"><span id="colTitle">💰 Kiraya Jama Karein</span><button class="btn-close" onclick="closeModal('collectModal')">✕</button></div>
+        <div id="colDueInfo" style="background:#F8FAFC;border:1px solid var(--border);padding:10px;border-radius:10px;font-size:0.8rem;line-height:1.45;"></div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Amount Paid (₹)</label>
+            <input type="number" id="colAmount" class="form-input" placeholder="e.g. 5000">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Payment Mode</label>
+            <select id="colMode" class="form-input">
+              <option value="CASH">Cash (Nakad)</option>
+              <option value="UPI">UPI / PhonePe / GPay</option>
+              <option value="BANK">Bank Transfer</option>
+              <option value="CHEQUE">Cheque</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">PMC Tax (Optional ₹)</label>
+          <input type="number" id="colPmcTax" class="form-input" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notes / UTR Reference</label>
+          <input type="text" id="colNotes" class="form-input" placeholder="e.g. Partial paid, baki agle hafte">
+        </div>
+        <button class="btn-primary green" onclick="submitRentPayment()">✓ Payment Save Karein & Cloud Sync</button>
+      </div>
     </div>
-  </div>
+
+    <!-- Modal 2: Correct / Edit Payment Record -->
+    <div class="modal-backdrop" id="correctModal">
+      <div class="modal-card">
+        <div class="modal-title"><span id="corTitle">✏️ Payment Sudharein</span><button class="btn-close" onclick="closeModal('correctModal')">✕</button></div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Total Amount Due (₹)</label>
+            <input type="number" id="corAmountDue" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Total Amount Paid (₹)</label>
+            <input type="number" id="corAmountPaid" class="form-input">
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Electricity Bill (₹)</label>
+            <input type="number" id="corElecBill" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">PMC Tax (₹)</label>
+            <input type="number" id="corPmcTax" class="form-input">
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Payment Mode</label>
+            <select id="corMode" class="form-input">
+              <option value="CASH">CASH</option>
+              <option value="UPI">UPI</option>
+              <option value="BANK">BANK</option>
+              <option value="CHEQUE">CHEQUE</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select id="corStatus" class="form-input">
+              <option value="PENDING">PENDING</option>
+              <option value="PARTIAL">PARTIAL</option>
+              <option value="PAID">PAID</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Correction Notes</label>
+          <input type="text" id="corNotes" class="form-input" placeholder="Sudhar ka karan likhein">
+        </div>
+        <button class="btn-primary" onclick="submitPaymentCorrection()">✓ Changes Save Karein</button>
+      </div>
+    </div>
+
+    <!-- Modal 3: Batch Electricity Meter Readings -->
+    <div class="modal-backdrop" id="meterModal">
+      <div class="modal-card">
+        <div class="modal-title"><span>⚡ Batch Electricity Meter Entry</span><button class="btn-close" onclick="closeModal('meterModal')">✕</button></div>
+        <div style="font-size:0.76rem;color:var(--text-muted);">Current reading daalein — Units aur Bijli Bill (rate/unit ke hisaab se) automatic calculate hokar monthly bill me jud jayega.</div>
+        <div id="meterList" style="display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto;"></div>
+        <button class="btn-primary gold" onclick="submitBatchMeters()">⚡ Sabhi Readings Save Karein</button>
+      </div>
+    </div>
+
+    <!-- Modal 4: Add / Edit Shop -->
+    <div class="modal-backdrop" id="shopModal">
+      <div class="modal-card">
+        <div class="modal-title"><span id="shopModalTitle">🏪 Add New Shop / Flat</span><button class="btn-close" onclick="closeModal('shopModal')">✕</button></div>
+        <input type="hidden" id="editShopId">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Shop / Flat Number *</label>
+            <input type="text" id="shopNum" class="form-input" placeholder="e.g. Shop 12 / Flat 101">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Floor</label>
+            <input type="text" id="shopFloor" class="form-input" placeholder="Ground Floor">
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Base Monthly Rent (₹)</label>
+            <input type="number" id="shopRent" class="form-input" placeholder="5000">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Size (sq.ft)</label>
+            <input type="text" id="shopSize" class="form-input" placeholder="200 sq.ft">
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Electricity Meter No.</label>
+            <input type="text" id="shopMeter" class="form-input" placeholder="MTR-101">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Property Type</label>
+            <select id="shopType" class="form-input">
+              <option value="SHOP">Commercial Shop</option>
+              <option value="FLAT">Personal Flat</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Increment Every (Years)</label>
+            <input type="number" id="shopIncYears" class="form-input" value="1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Increment (%)</label>
+            <input type="number" id="shopIncPct" class="form-input" value="5">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notes</label>
+          <input type="text" id="shopNotes" class="form-input" placeholder="Optional details">
+        </div>
+        <button class="btn-primary" onclick="submitShopForm()">✓ Save Shop</button>
+      </div>
+    </div>
+
+    <!-- Modal 5: Add / Edit Tenant -->
+    <div class="modal-backdrop" id="tenantModal">
+      <div class="modal-card">
+        <div class="modal-title"><span id="tenantModalTitle">👤 Add / Edit Tenant</span><button class="btn-close" onclick="closeModal('tenantModal')">✕</button></div>
+        <input type="hidden" id="editTenantId">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Tenant Name *</label>
+            <input type="text" id="tenName" class="form-input" placeholder="Rajesh Kumar">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Shop / Business Name</label>
+            <input type="text" id="tenBusiness" class="form-input" placeholder="Kumar Garments">
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" id="tenPhone" class="form-input" placeholder="9876543210">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Shop / Flat No(s) *</label>
+            <input type="text" id="tenShopNum" class="form-input" placeholder="e.g. Shop 1, Shop 2">
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Monthly Rent (₹) *</label>
+            <input type="number" id="tenRent" class="form-input" placeholder="8000">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Advance Deposit (₹)</label>
+            <input type="number" id="tenDeposit" class="form-input" placeholder="20000">
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Previous Opening Dues (₹)</label>
+            <input type="number" id="tenPrevDues" class="form-input" value="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Billing Cycle</label>
+            <select id="tenCycle" class="form-input">
+              <option value="MONTHLY">Monthly (1 Mo)</option>
+              <option value="QUARTERLY">Quarterly (3 Mo)</option>
+              <option value="HALF_YEARLY">6 Months</option>
+              <option value="YEARLY">Yearly (12 Mo)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Increment Every (Years)</label>
+            <input type="number" id="tenIncYears" class="form-input" value="1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Increment (%)</label>
+            <input type="number" id="tenIncPct" class="form-input" value="5">
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Workspace Type</label>
+            <select id="tenIsPersonal" class="form-input">
+              <option value="false">Commercial Market Shop</option>
+              <option value="true">Personal Flat / Room</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Electric Rate (₹/unit)</label>
+            <input type="number" id="tenElecRate" class="form-input" value="10">
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Joining Date</label>
+            <input type="text" id="tenJoinDate" class="form-input" placeholder="01 Jan 2026">
+          </div>
+          <div class="form-group">
+            <label class="form-label">ID Proof (Aadhaar/PAN)</label>
+            <input type="text" id="tenIdProof" class="form-input" placeholder="Optional">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notes</label>
+          <input type="text" id="tenNotes" class="form-input" placeholder="Agreement details or remarks">
+        </div>
+        <button class="btn-primary" onclick="submitTenantForm()">✓ Save Tenant & Sync</button>
+      </div>
+    </div>
+
+    <!-- Modal 6: Add / Edit Sub-Admin (Master Only) -->
+    <div class="modal-backdrop" id="subAdminModal">
+      <div class="modal-card">
+        <div class="modal-title"><span id="saModalTitle">🛡️ Add Sub-Admin</span><button class="btn-close" onclick="closeModal('subAdminModal')">✕</button></div>
+        <input type="hidden" id="editSaId">
+        <div class="form-group">
+          <label class="form-label">Full Name *</label>
+          <input type="text" id="saName" class="form-input" placeholder="e.g. Amit Verma">
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Username *</label>
+            <input type="text" id="saUsername" class="form-input" placeholder="e.g. amit_admin">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password *</label>
+            <input type="text" id="saPassword" class="form-input" placeholder="Min 4 chars">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mobile Number</label>
+          <input type="tel" id="saPhone" class="form-input" placeholder="9876543210">
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="saCanPersonal"> Can Manage Personal Flats Workspace
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="saCanDelegate"> Can Delegate Authority
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="saIsActive" checked> Account Active (Login Allowed)
+        </label>
+        <button class="btn-primary" onclick="submitSubAdminForm()">✓ Save Sub-Admin</button>
+      </div>
+    </div>
+
+    <!-- Modal 7: Market Dues Breakdown -->
+    <div class="modal-backdrop" id="duesModal">
+      <div class="modal-card">
+        <div class="modal-title"><span>📋 Kul Baaki Dues Breakdown</span><button class="btn-close" onclick="closeModal('duesModal')">✕</button></div>
+        <div id="duesBreakdownBody" style="display:flex;flex-direction:column;gap:8px;max-height:65vh;overflow-y:auto;"></div>
+      </div>
+    </div>
+
+    <!-- Modal 8: Notices Board -->
+    <div class="modal-backdrop" id="noticeModal">
+      <div class="modal-card">
+        <div class="modal-title"><span>📢 Market Notice Board</span><button class="btn-close" onclick="closeModal('noticeModal')">✕</button></div>
+        <div class="master-only" style="background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;">
+          <input type="text" id="noticeTitle" class="form-input" placeholder="Notice Title (e.g. Bijli Bill Last Date)">
+          <textarea id="noticeMessage" class="form-input" rows="2" placeholder="Notice ka pura sandesh likhein..."></textarea>
+          <div class="form-grid-2">
+            <select id="noticePriority" class="form-input">
+              <option value="NORMAL">Normal</option>
+              <option value="URGENT">Urgent 🚨</option>
+            </select>
+            <button class="btn-primary gold" onclick="publishNotice()">📢 Publish</button>
+          </div>
+        </div>
+        <div id="noticesList" style="display:flex;flex-direction:column;gap:8px;max-height:48vh;overflow-y:auto;"></div>
+      </div>
+    </div>
+
+    <!-- Modal 9: Activity Audit Log -->
+    <div class="modal-backdrop" id="activityModal">
+      <div class="modal-card">
+        <div class="modal-title"><span>📜 Immutable Audit Trail</span><button class="btn-close" onclick="closeModal('activityModal')">✕</button></div>
+        <div id="activityList" style="display:flex;flex-direction:column;gap:8px;max-height:65vh;overflow-y:auto;"></div>
+      </div>
+    </div>
+
+    <!-- Modal 10: Deleted Tenants Archive (Master Only) -->
+    <div class="modal-backdrop" id="archiveModal">
+      <div class="modal-card">
+        <div class="modal-title"><span>📦 Archived & Exited Tenants</span><button class="btn-close" onclick="closeModal('archiveModal')">✕</button></div>
+        <div id="archiveList" style="display:flex;flex-direction:column;gap:8px;max-height:65vh;overflow-y:auto;"></div>
+      </div>
+    </div>
+
+    <!-- Modal 11: PMC Tax Clearance -->
+    <div class="modal-backdrop" id="pmcTaxModal">
+      <div class="modal-card">
+        <div class="modal-title"><span>🏛️ Record PMC Property Tax</span><button class="btn-close" onclick="closeModal('pmcTaxModal')">✕</button></div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Financial Year</label>
+            <input type="text" id="pmcFy" class="form-input" value="2026-27">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Amount Paid (₹)</label>
+            <input type="number" id="pmcAmount" class="form-input" placeholder="15000">
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Receipt No.</label>
+            <input type="text" id="pmcReceipt" class="form-input" placeholder="PMC-2026-01">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Payment Mode</label>
+            <select id="pmcMode" class="form-input">
+              <option value="ONLINE">ONLINE</option>
+              <option value="CASH">CASH</option>
+              <option value="CHEQUE">CHEQUE</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notes</label>
+          <input type="text" id="pmcNotes" class="form-input" placeholder="Patna Municipal Corporation Tax">
+        </div>
+        <button class="btn-primary green" onclick="submitPmcTax()">✓ Save PMC Tax Record</button>
+      </div>
+    </div>
 
   </div> <!-- End #appShell -->
 
-  <!-- Toast Notification -->
-  <div id="toast" class="toast">Safal raha!</div>
+  <div id="toast" class="toast">Done!</div>
 
-  <!-- Script for Real-Time Firebase Sync & Operations -->
   <script>
     const FIREBASE_BASE = "https://nasseblalmarkt-default-rtdb.firebaseio.com";
     const MASTER_AUTH_DIGEST = "909a743c18c36604dd720a6714cdedf331e794c294cc5c9ecfc5c726aa941157";
     const SESSION_KEY = "nlm_web_admin_session_v1";
-    const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+    const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+    const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
     let currentSession = null;
     let selectedLoginRole = 'ADMIN';
-    let allShops = [];
-    let allTenants = [];
-    let allRents = {};
-    let allEchoRecords = {};
-    let currentWorkspace = 'ALL';
-    let selectedRentForCollection = null;
+    let currentTab = 'dashboard';
+    let currentWorkspace = 'MARKET';
+    let dashFilter = 'ALL';
+    let shopFilter = 'ALL';
 
-    // Detect iPhone / iOS
+    let allShops = [];
+    let allTenants = [];      // active only (isActive !== false)
+    let archivedTenants = []; // isActive === false
+    let allRents = [];
+    let allSubAdmins = [];
+    let allEchoRecords = {};
+    let allActivityLogs = [];
+    let allNotices = [];
+    let allPmcTax = [];
+
+    let selectedRentForModal = null;
+
+    // Detect iPhone Safari (non-installed)
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
     const isStandalone = window.navigator.standalone || window.matchMedia('(display-mode: standalone)').matches;
     if (isIOS && !isStandalone) {
       document.getElementById('iosPrompt').style.display = 'flex';
     }
 
+    function esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3200);
+    }
+
+    function formatCurrency(val) {
+      const num = Number(val) || 0;
+      return '₹' + Math.round(num).toLocaleString('en-IN');
+    }
+
+    function formatDateNice(ts) {
+      if (!ts) return '—';
+      const d = new Date(ts);
+      return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) + ' ' +
+             d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function isMaster() {
+      return currentSession && currentSession.role === 'ADMIN';
+    }
+
+    function canSeePersonal() {
+      return isMaster() || Boolean(currentSession && currentSession.canManagePersonalTenants);
+    }
+
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+    // ==================== AUTHENTICATION ====================
     async function sha256Hex(str) {
       const enc = new TextEncoder().encode(str);
       if (window.crypto && window.crypto.subtle) {
@@ -1138,13 +1257,8 @@
     function togglePasswordVisibility() {
       const inp = document.getElementById('loginPassword');
       const btn = document.getElementById('togglePassBtn');
-      if (inp.type === 'password') {
-        inp.type = 'text';
-        btn.innerText = '🙈';
-      } else {
-        inp.type = 'password';
-        btn.innerText = '👁️';
-      }
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+      btn.innerText = inp.type === 'password' ? '👁️' : '🙈';
     }
 
     function showLoginError(msg) {
@@ -1152,7 +1266,6 @@
       el.innerText = msg;
       el.style.display = 'block';
     }
-
     function hideLoginError() {
       const el = document.getElementById('loginError');
       el.style.display = 'none';
@@ -1162,75 +1275,49 @@
     async function handleLoginSubmit(e) {
       e.preventDefault();
       hideLoginError();
-
       const username = (document.getElementById('loginUsername').value || '').trim();
       const password = (document.getElementById('loginPassword').value || '').trim();
-      const submitBtn = document.getElementById('loginSubmitBtn');
+      const btn = document.getElementById('loginSubmitBtn');
+      if (!username || !password) { showLoginError('Kripya username aur password dono bharein.'); return; }
 
-      if (!username || !password) {
-        showLoginError('Kripya username aur password dono bharein.');
-        return;
-      }
-
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span>⏳</span> Verifying...';
-
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳</span> Verifying...';
       try {
         if (selectedLoginRole === 'ADMIN') {
           const digest = await sha256Hex(`nlm-auth-v1:${username}:${password}`);
           if (digest === MASTER_AUTH_DIGEST) {
-            const session = {
-              username: username,
-              role: 'ADMIN',
-              displayName: 'Vimal Kumar',
-              canManagePersonalTenants: true,
-              expiresAt: Date.now() + SESSION_TTL_MS
-            };
-            activateSession(session);
+            activateSession({
+              username, role: 'ADMIN', displayName: 'Vimal Kumar',
+              canManagePersonalTenants: true, expiresAt: Date.now() + SESSION_TTL_MS
+            });
             return;
           }
-
-          // Helpful check if they entered a Sub-Admin username on Master Admin tab
           const subRes = await fetch(`${FIREBASE_BASE}/subadmins.json`).then(r => r.json()).catch(() => ({}));
           const subList = subRes ? Object.values(subRes) : [];
           if (subList.some(sa => (sa.username || '').toLowerCase() === username.toLowerCase())) {
-            showLoginError('Yeh Sub-Admin account hai. Kripya upar "Sub Admin" tab select karke login karein.');
+            showLoginError('Yeh Sub-Admin account hai. Upar "Sub Admin" tab select karke login karein.');
           } else {
-            showLoginError('Galat Master Admin username ya password! Kripya dobara check karein.');
+            showLoginError('Galat Master Admin username ya password!');
           }
         } else {
           const subRes = await fetch(`${FIREBASE_BASE}/subadmins.json`).then(r => r.json()).catch(() => ({}));
           const subList = subRes ? Object.values(subRes) : [];
-          const matched = subList.find(sa =>
-            (sa.username || '').toLowerCase() === username.toLowerCase() && sa.password === password
-          );
+          const matched = subList.find(sa => (sa.username || '').toLowerCase() === username.toLowerCase() && sa.password === password);
+          if (!matched) { showLoginError('Galat Sub-Admin username ya password!'); return; }
+          if (matched.isActive === false) { showLoginError('Yeh Sub-Admin account deactivated hai. Master Admin se sampark karein.'); return; }
 
-          if (!matched) {
-            showLoginError('Galat Sub-Admin username ya password! Master Admin se details check karein.');
-            return;
-          }
-          if (matched.isActive === false) {
-            showLoginError('Aapka Sub-Admin account band (deactivated) kar diya gaya hai. Master Admin se sampark karein.');
-            return;
-          }
-
-          const session = {
-            username: matched.username,
-            role: 'SUB_ADMIN',
-            subAdminId: matched.id || '',
-            displayName: matched.name || matched.username,
-            passwordSnapshot: matched.password,
+          activateSession({
+            username: matched.username, role: 'SUB_ADMIN', subAdminId: matched.id || '',
+            displayName: matched.name || matched.username, passwordSnapshot: matched.password,
             canManagePersonalTenants: Boolean(matched.canManagePersonalTenants),
             expiresAt: Date.now() + SESSION_TTL_MS
-          };
-          activateSession(session);
+          });
         }
       } catch (err) {
-        console.error(err);
-        showLoginError('Login verify nahi ho saka: ' + (err.message || 'Network error'));
+        showLoginError('Login error: ' + (err.message || 'Network issue'));
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = '<span>🔐</span> Sign In Karein';
+        btn.disabled = false;
+        btn.innerHTML = '<span>🔐</span> Sign In Karein';
       }
     }
 
@@ -1240,39 +1327,42 @@
 
       document.getElementById('loginScreen').style.display = 'none';
       document.getElementById('appShell').style.display = 'block';
-      document.body.style.paddingBottom = 'calc(env(safe-area-inset-bottom, 0px) + 75px)';
 
       const roleLabel = session.role === 'ADMIN' ? 'Master Admin' : 'Sub Admin';
       document.getElementById('loggedInUserBadge').innerText = `${session.displayName} • ${roleLabel}`;
+      document.getElementById('profileName').innerText = session.displayName;
+      document.getElementById('profileRole').innerText = session.role === 'ADMIN' ? 'Master Administrator (Full Control)' : `Sub-Admin (${session.username})`;
 
-      // Enforce RBAC for Personal/Flats tab
-      const personalBtn = document.getElementById('wsPersonal');
-      const allBtn = document.getElementById('wsAll');
-      if (session.role !== 'ADMIN' && !session.canManagePersonalTenants) {
-        personalBtn.style.display = 'none';
-        allBtn.style.display = 'none';
-        setWorkspace('MARKET');
+      // Toggle Master-only UI
+      document.querySelectorAll('.master-only').forEach(el => {
+        el.style.display = isMaster() ? '' : 'none';
+      });
+
+      // Enforce Personal workspace RBAC
+      const wsP = document.getElementById('wsPersonal');
+      const wsA = document.getElementById('wsAll');
+      if (!canSeePersonal()) {
+        wsP.style.display = 'none';
+        wsA.style.display = 'none';
+        currentWorkspace = 'MARKET';
       } else {
-        personalBtn.style.display = '';
-        allBtn.style.display = '';
+        wsP.style.display = '';
+        wsA.style.display = '';
       }
 
       document.getElementById('loginPassword').value = '';
       initDynamicMonthSelector();
+      switchTab('dashboard');
       refreshData();
     }
 
     function handleLogout() {
       currentSession = null;
       localStorage.removeItem(SESSION_KEY);
-      allShops = [];
-      allTenants = [];
-      allRents = {};
-      allEchoRecords = {};
-      document.getElementById('tenantsContainer').innerHTML = '';
+      allShops = []; allTenants = []; archivedTenants = []; allRents = []; allSubAdmins = []; allActivityLogs = []; allNotices = []; allPmcTax = []; allEchoRecords = {};
+      document.getElementById('dashboardList').innerHTML = '';
       document.getElementById('appShell').style.display = 'none';
       document.getElementById('loginScreen').style.display = 'flex';
-      document.body.style.paddingBottom = '0px';
       showToast('Safalta-purvak Logout ho gaye! 🔒');
     }
 
@@ -1281,489 +1371,1167 @@
         const raw = localStorage.getItem(SESSION_KEY);
         if (!raw) return false;
         const saved = JSON.parse(raw);
-        if (!saved || !saved.expiresAt || Date.now() > saved.expiresAt) {
-          localStorage.removeItem(SESSION_KEY);
-          return false;
-        }
+        if (!saved || !saved.expiresAt || Date.now() > saved.expiresAt) { localStorage.removeItem(SESSION_KEY); return false; }
         if (saved.role === 'SUB_ADMIN' && saved.subAdminId) {
           const sa = await fetch(`${FIREBASE_BASE}/subadmins/${saved.subAdminId}.json`).then(r => r.json()).catch(() => null);
           if (!sa || sa.isActive === false || (saved.passwordSnapshot && sa.password !== saved.passwordSnapshot)) {
-            localStorage.removeItem(SESSION_KEY);
-            return false;
+            localStorage.removeItem(SESSION_KEY); return false;
           }
           saved.canManagePersonalTenants = Boolean(sa.canManagePersonalTenants);
         }
         activateSession(saved);
         return true;
-      } catch (e) {
-        localStorage.removeItem(SESSION_KEY);
-        return false;
-      }
+      } catch (e) { localStorage.removeItem(SESSION_KEY); return false; }
     }
 
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.innerText = msg;
-      t.style.display = 'block';
-      setTimeout(() => { t.style.display = 'none'; }, 3200);
-    }
-
-    function formatCurrency(val) {
-      const num = Number(val) || 0;
-      return '₹' + Math.round(num).toLocaleString('en-IN');
-    }
-
-    function setWorkspace(ws) {
-      currentWorkspace = ws;
-      document.getElementById('wsAll').classList.toggle('active', ws === 'ALL');
-      document.getElementById('wsMarket').classList.toggle('active', ws === 'MARKET');
-      document.getElementById('wsPersonal').classList.toggle('active', ws === 'PERSONAL');
-      renderTenants();
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).style.display = 'none';
-    }
-
-    async function refreshData() {
-      if (!currentSession) return;
-      const syncBtn = document.getElementById('syncBtn');
-      syncBtn.classList.add('spinning');
-      try {
-        const [shopsRes, tenantsRes, rentsRes, echoRes] = await Promise.all([
-          fetch(`${FIREBASE_BASE}/shops.json`).then(r => r.json()).catch(() => ({})),
-          fetch(`${FIREBASE_BASE}/tenants.json`).then(r => r.json()).catch(() => ({})),
-          fetch(`${FIREBASE_BASE}/rents.json`).then(r => r.json()).catch(() => ({})),
-          fetch(`${FIREBASE_BASE}/tenant_echo.json`).then(r => r.json()).catch(() => ({}))
-        ]);
-
-        const canSeePersonal = currentSession.role === 'ADMIN' || currentSession.canManagePersonalTenants;
-        // Parse shops
-        allShops = (shopsRes ? Object.values(shopsRes) : []).filter(s => canSeePersonal || !s.isPersonal);
-        // Parse tenants (filter out deleted & enforce personal RBAC)
-        allTenants = (tenantsRes ? Object.values(tenantsRes) : []).filter(t => !t.isDeleted && (canSeePersonal || !(t.isPersonal || t.isFlat)));
-        allRents = rentsRes || {};
-        allEchoRecords = echoRes || {};
-
-        updateMetrics();
-        renderTenants();
-        showToast('Data Synced Live! ✓');
-      } catch (err) {
-        console.error(err);
-        showToast('Sync Error: Network issue');
-      } finally {
-        syncBtn.classList.remove('spinning');
-      }
-    }
-
-    function getSelectedMonthYear() {
-      const val = document.getElementById('monthSelect').value;
-      const parts = val.split('_');
-      return { month: parts[0], year: parseInt(parts[1]) };
-    }
-
-    function onMonthYearChange() {
-      updateMetrics();
-      renderTenants();
-    }
-
-    function getRentForTenant(tenant, month, year) {
-      const rentList = Object.values(allRents);
-      let match = rentList.find(r => r.tenantId === tenant.id && r.month === month && r.year === year);
-      
-      if (!match) {
-        // Fallback default structure
-        const elec = tenant.electricityBill || 0;
-        const total = (tenant.monthlyRent || 0) + elec + (tenant.previousDues || 0);
-        match = {
-          id: `rent_${tenant.id}_${month}_${year}`,
-          tenantId: tenant.id,
-          tenantName: tenant.name,
-          shopNumber: tenant.shopNumber,
-          month: month,
-          year: year,
-          amountDue: total,
-          amountPaid: 0,
-          pendingAmount: total,
-          status: 'PENDING',
-          isPartial: false,
-          electricityBill: elec,
-          pmcTax: 0,
-          priorArrears: tenant.previousDues || 0,
-          isPersonal: tenant.isPersonal || tenant.isFlat || false
-        };
-      }
-      return match;
-    }
-
-    function updateMetrics() {
-      const { month, year } = getSelectedMonthYear();
-      let totalCollected = 0;
-      let totalDues = 0;
-      let paidCount = 0;
-      let pendingCount = 0;
-
-      allTenants.forEach(t => {
-        const r = getRentForTenant(t, month, year);
-        totalCollected += (r.amountPaid || 0);
-        totalDues += (r.pendingAmount || 0);
-        if (r.status === 'PAID') paidCount++;
-        else pendingCount++;
+    // ==================== NAVIGATION & MONTH ====================
+    function switchTab(tab) {
+      if (tab === 'subadmins' && !isMaster()) return;
+      currentTab = tab;
+      ['dashboard','shops','tenants','subadmins','profile'].forEach(t => {
+        const pane = document.getElementById('tab-' + t);
+        const nav = document.getElementById('nav-' + t);
+        if (pane) pane.classList.toggle('active', t === tab);
+        if (nav) nav.classList.toggle('active', t === tab);
       });
-
-      document.getElementById('statCollected').innerText = formatCurrency(totalCollected);
-      document.getElementById('statDues').innerText = formatCurrency(totalDues);
-      document.getElementById('statPaidCount').innerText = `${paidCount} Tenants Paid`;
-      document.getElementById('statPendingCount').innerText = `${pendingCount} Remaining Dues`;
-      document.getElementById('statTenants').innerText = allTenants.length;
-      document.getElementById('statShops').innerText = allShops.length || allTenants.length;
-      
-      const occPct = allShops.length > 0 ? Math.round((allTenants.length / allShops.length) * 100) : 100;
-      document.getElementById('statOccupancy').innerText = `${occPct}% Occupied`;
-    }
-
-    function renderTenants() {
-      const { month, year } = getSelectedMonthYear();
-      const query = (document.getElementById('searchInput').value || '').toLowerCase().trim();
-      const container = document.getElementById('tenantsContainer');
-
-      let filtered = allTenants.filter(t => {
-        if (currentWorkspace === 'MARKET' && (t.isPersonal || t.isFlat)) return false;
-        if (currentWorkspace === 'PERSONAL' && !(t.isPersonal || t.isFlat)) return false;
-        if (query) {
-          const matchName = (t.name || '').toLowerCase().includes(query);
-          const matchBiz = (t.businessName || '').toLowerCase().includes(query);
-          const matchShop = (t.shopNumber || '').toLowerCase().includes(query);
-          const matchPhone = (t.phone || '').includes(query);
-          return matchName || matchBiz || matchShop || matchPhone;
-        }
-        return true;
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div style="text-align:center; padding:30px; color:var(--text-muted); font-size:0.9rem;">Koi tenant nahi mila.</div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map(t => {
-        const r = getRentForTenant(t, month, year);
-        const isFlat = t.isPersonal || t.isFlat;
-        const mainTitle = t.businessName || t.name;
-        const initial = mainTitle.charAt(0).toUpperCase();
-
-        const statusClass = r.status === 'PAID' ? 'paid' : (r.isPartial ? 'partial' : 'pending');
-        const statusText = r.status === 'PAID' ? 'PAID ✓' : (r.isPartial ? 'PARTIAL' : 'PENDING');
-
-        const portalUrl = new URL(`./index.html?echo=${encodeURIComponent(t.id + '_' + month + '_' + year)}`, window.location.href).href;
-
-        return `
-          <div class="tenant-card">
-            <div class="t-header">
-              <div class="t-avatar-row">
-                <div class="t-avatar ${isFlat ? 'flat' : ''}">${initial}</div>
-                <div class="t-name-box">
-                  <div class="t-business">${mainTitle}</div>
-                  <div class="t-person">${t.name} • ${t.shopNumber} ${t.phone ? '• ' + t.phone : ''}</div>
-                </div>
-              </div>
-              <span class="t-badge-status ${statusClass}">${statusText}</span>
-            </div>
-
-            <!-- Due Breakdown Strip -->
-            <div class="due-breakdown">
-              <div class="due-item">
-                <span class="due-item-lbl">Kul Bill</span>
-                <span class="due-item-val">${formatCurrency(r.amountDue)}</span>
-              </div>
-              <div class="due-item">
-                <span class="due-item-lbl">Jama Raashi</span>
-                <span class="due-item-val green">${formatCurrency(r.amountPaid)}</span>
-              </div>
-              <div class="due-item">
-                <span class="due-item-lbl">Baaki Dues</span>
-                <span class="due-item-val red">${formatCurrency(r.pendingAmount)}</span>
-              </div>
-            </div>
-
-            <!-- Action Buttons for iPhone -->
-            <div class="t-actions-row">
-              <button class="btn-t-action collect" onclick="openCollectModal('${t.id}')">
-                <span>💰</span> Collect
-              </button>
-              <button class="btn-t-action wa" onclick="sendWhatsAppReminder('${t.id}')">
-                <span>💬</span> WhatsApp
-              </button>
-              <a href="${portalUrl}" target="_blank" class="btn-t-action portal" style="text-decoration:none;">
-                <span>🌐</span> Portal
-              </a>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function openCollectModal(tenantId) {
-      const { month, year } = getSelectedMonthYear();
-      const tenant = allTenants.find(t => t.id === tenantId);
-      if (!tenant) return;
-
-      const rent = getRentForTenant(tenant, month, year);
-      selectedRentForCollection = rent;
-
-      document.getElementById('colTitle').innerText = `Kiraya Jama: ${tenant.name}`;
-      document.getElementById('colDueInfo').innerHTML = `
-        <strong>${tenant.businessName || tenant.name} (${tenant.shopNumber})</strong><br>
-        Month: ${month} ${year} | Kul Bill: ${formatCurrency(rent.amountDue)} | Baaki: <strong>${formatCurrency(rent.pendingAmount)}</strong>
-      `;
-      document.getElementById('colAmount').value = rent.pendingAmount > 0 ? rent.pendingAmount : rent.amountDue;
-      document.getElementById('collectModal').style.display = 'flex';
-    }
-
-    async function submitRentPayment() {
-      if (!selectedRentForCollection) return;
-      const amount = parseFloat(document.getElementById('colAmount').value) || 0;
-      const mode = document.getElementById('colMode').value;
-      const ref = document.getElementById('colRef').value.trim();
-
-      if (amount <= 0) {
-        alert('Kripya valid amount daalein.');
-        return;
-      }
-
-      const totalPaid = (selectedRentForCollection.amountPaid || 0) + amount;
-      const pending = Math.max(0, selectedRentForCollection.amountDue - totalPaid);
-      const isPaid = pending <= 0;
-
-      const updatedRent = {
-        ...selectedRentForCollection,
-        amountPaid: totalPaid,
-        pendingAmount: pending,
-        status: isPaid ? 'PAID' : 'PARTIAL',
-        isPartial: !isPaid && totalPaid > 0,
-        paymentMode: mode,
-        paymentDate: new Date().toLocaleDateString('en-GB'),
-        transactionReference: ref,
-        receiptNumber: selectedRentForCollection.receiptNumber || `NLM-${selectedRentForCollection.year}-${Math.floor(100 + Math.random() * 900)}`
-      };
-
-      try {
-        const key = selectedRentForCollection.id;
-        await fetch(`${FIREBASE_BASE}/rents/${key}.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(updatedRent)
-        });
-
-        // Also log activity
-        const logId = 'log_' + Date.now();
-        await fetch(`${FIREBASE_BASE}/activity_logs/${logId}.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            id: logId,
-            timestamp: Date.now(),
-            action: 'COLLECT_RENT',
-            details: `Collected ${formatCurrency(amount)} for ${selectedRentForCollection.tenantName} (${selectedRentForCollection.shopNumber}) - Mode: ${mode}`,
-            performedBy: `${currentSession ? currentSession.displayName : 'Admin'} (Web)`,
-            userRole: currentSession ? currentSession.role : 'ADMIN'
-          })
-        });
-
-        allRents[key] = updatedRent;
-        closeModal('collectModal');
-        updateMetrics();
-        renderTenants();
-        showToast('Payment Safalta-purvak Jama Ho Gaya! ✓');
-      } catch (err) {
-        console.error(err);
-        alert('Payment save karne me error aaya: ' + err.message);
-      }
-    }
-
-    function sendWhatsAppReminder(tenantId) {
-      const { month, year } = getSelectedMonthYear();
-      const tenant = allTenants.find(t => t.id === tenantId);
-      if (!tenant) return;
-
-      const rent = getRentForTenant(tenant, month, year);
-      const portalUrl = new URL(`./index.html?echo=${encodeURIComponent(tenant.id + '_' + month + '_' + year)}`, window.location.href).href;
-
-      let msg = `*Namaskar ${tenant.name} ji,*\n`;
-      msg += `Naseeb Lal Market (${tenant.shopNumber}) ka mahina *${month} ${year}* ka hisaab:\n\n`;
-      msg += `• Kul Bill: ${formatCurrency(rent.amountDue)}\n`;
-      if (rent.amountPaid > 0) {
-        msg += `• Jama Ho Chuka: ${formatCurrency(rent.amountPaid)}\n`;
-      }
-      msg += `• *Baaki Dues: ${formatCurrency(rent.pendingAmount)}*\n`;
-      if (rent.electricityBill > 0) {
-        msg += `• Bijli Bill: ${formatCurrency(rent.electricityBill)}\n`;
-      }
-      msg += `\nAap apna online bill yaha dekh sakte hain:\n${portalUrl}\n\n`;
-      msg += `Kripya baaki raashi samay par jama karayein.\nDhanyawaad,\n*Naseeb Lal Market (Vimal Kumar - 7654138539)*`;
-
-      const cleanPhone = (tenant.phone || '').replace(/[^0-9]/g, '');
-      const fullPhone = cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone;
-
-      const waUrl = `https://api.whatsapp.com/send?phone=${fullPhone}&text=${encodeURIComponent(msg)}`;
-      window.open(waUrl, '_blank');
-    }
-
-    function openBatchMeterModal() {
-      const list = document.getElementById('meterList');
-      list.innerHTML = allTenants.map(t => `
-        <div style="background:#F8FAFC; border:1px solid #E2E8F0; padding:10px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <div style="font-weight:700; font-size:0.85rem;">${t.shopNumber} • ${t.businessName || t.name}</div>
-            <div style="font-size:0.72rem; color:var(--text-muted);">Pichla Reading: ${t.lastMeterReading || 0} units</div>
-          </div>
-          <input type="number" class="form-input meter-input" data-tenant-id="${t.id}" data-prev="${t.lastMeterReading || 0}" style="width:100px; padding:6px 8px; font-weight:700;" placeholder="Reading">
-        </div>
-      `).join('');
-      document.getElementById('meterModal').style.display = 'flex';
-    }
-
-    async function submitBatchMeters() {
-      const inputs = document.querySelectorAll('.meter-input');
-      const { month, year } = getSelectedMonthYear();
-      let updatedCount = 0;
-
-      for (let input of inputs) {
-        const val = parseFloat(input.value);
-        if (!isNaN(val) && val > 0) {
-          const tenantId = input.getAttribute('data-tenant-id');
-          const prev = parseFloat(input.getAttribute('data-prev')) || 0;
-          const tenant = allTenants.find(t => t.id === tenantId);
-          if (tenant) {
-            const units = Math.max(0, val - prev);
-            const elecBill = units * 10; // ₹10 per unit
-
-            // Update rent record
-            const rent = getRentForTenant(tenant, month, year);
-            const newTotal = (tenant.monthlyRent || 0) + elecBill + (rent.priorArrears || 0);
-            const pending = Math.max(0, newTotal - (rent.amountPaid || 0));
-
-            const updatedRent = {
-              ...rent,
-              electricityUnits: units,
-              electricityRate: 10,
-              electricityBill: elecBill,
-              previousReading: prev,
-              currentReading: val,
-              amountDue: newTotal,
-              pendingAmount: pending
-            };
-
-            await fetch(`${FIREBASE_BASE}/rents/${rent.id}.json`, {
-              method: 'PUT',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(updatedRent)
-            });
-
-            // Update tenant's lastMeterReading
-            await fetch(`${FIREBASE_BASE}/tenants/${tenant.id}/lastMeterReading.json`, {
-              method: 'PUT',
-              body: JSON.stringify(val)
-            });
-
-            allRents[rent.id] = updatedRent;
-            tenant.lastMeterReading = val;
-            updatedCount++;
-          }
-        }
-      }
-
-      closeModal('meterModal');
-      updateMetrics();
-      renderTenants();
-      showToast(`${updatedCount} Dukano ka Meter Reading Save Hua! ⚡`);
-    }
-
-    function openAddTenantModal() {
-      document.getElementById('addTenantModal').style.display = 'flex';
-    }
-
-    async function submitAddTenant() {
-      const name = document.getElementById('addName').value.trim();
-      const business = document.getElementById('addBusiness').value.trim();
-      const phone = document.getElementById('addPhone').value.trim();
-      const shopNum = document.getElementById('addShopNum').value.trim();
-      const rent = parseFloat(document.getElementById('addRent').value) || 0;
-      const deposit = parseFloat(document.getElementById('addDeposit').value) || 0;
-      const type = document.getElementById('addType').value;
-      const inc = parseFloat(document.getElementById('addInc').value) || 5;
-
-      if (!name || !shopNum || rent <= 0) {
-        alert('Kripya Naam, Shop Number aur Monthly Rent bharein.');
-        return;
-      }
-
-      const newId = 'tenant_' + Date.now();
-      const newTenant = {
-        id: newId,
-        name: name,
-        businessName: business,
-        phone: phone,
-        shopNumber: shopNum,
-        shopCount: 1,
-        monthlyRent: rent,
-        advanceDeposit: deposit,
-        cycleMonths: 1,
-        incrementYears: 1,
-        incrementPercent: inc,
-        incrementRuleText: `${inc}% every 1 yr`,
-        nextIncrementRent: rent * (1 + inc / 100),
-        electricityBill: 0,
-        previousDues: 0,
-        isPersonal: type === 'PERSONAL',
-        isFlat: type === 'PERSONAL',
-        isDeleted: false,
-        dateJoined: new Date().toLocaleDateString('en-GB')
-      };
-
-      try {
-        await fetch(`${FIREBASE_BASE}/tenants/${newId}.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(newTenant)
-        });
-
-        allTenants.push(newTenant);
-        closeModal('addTenantModal');
-        updateMetrics();
-        renderTenants();
-        showToast('Naya Kirayedaar Safalta-purvak Jud Gaya! ✓');
-      } catch (err) {
-        console.error(err);
-        alert('Error: ' + err.message);
-      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderCurrentTab();
     }
 
     function initDynamicMonthSelector() {
-      const monthNames = [
-        'January', 'February', 'March', 'April', 'May', 'June',
-        'July', 'August', 'September', 'October', 'November', 'December'
-      ];
       const now = new Date();
-      const curYear = now.getFullYear();
-      const curMonthIdx = now.getMonth();
+      const cy = now.getFullYear(), cm = now.getMonth();
       const select = document.getElementById('monthSelect');
-      const years = [curYear - 1, curYear, curYear + 1];
       select.innerHTML = '';
-      years.forEach(yr => {
-        monthNames.forEach((m, idx) => {
+      [cy - 1, cy, cy + 1].forEach(yr => {
+        MONTHS.forEach((m, idx) => {
           const opt = document.createElement('option');
           opt.value = `${m}_${yr}`;
-          const isCurrent = (yr === curYear && idx === curMonthIdx);
-          opt.textContent = isCurrent ? `${m} ${yr} (Active)` : `${m} ${yr}`;
-          if (isCurrent) opt.selected = true;
+          const isCur = yr === cy && idx === cm;
+          opt.textContent = isCur ? `${m} ${yr} (Aaj Ka Mahina)` : `${m} ${yr}`;
+          if (isCur) opt.selected = true;
           select.appendChild(opt);
         });
       });
     }
 
-    // Initialize on page load — enforce login gate
+    function jumpToCurrentMonth() {
+      const now = new Date();
+      document.getElementById('monthSelect').value = `${MONTHS[now.getMonth()]}_${now.getFullYear()}`;
+      onMonthYearChange();
+      showToast('Aaj ka mahina open ho gaya! ⚡');
+    }
+
+    function getSelectedMonthYear() {
+      const parts = (document.getElementById('monthSelect').value || 'October_2026').split('_');
+      return { month: parts[0], year: parseInt(parts[1], 10) };
+    }
+
+    function onMonthYearChange() { renderDashboard(); renderPortalHub(); }
+
+    function setWorkspace(ws) {
+      if (ws !== 'MARKET' && !canSeePersonal()) return;
+      currentWorkspace = ws;
+      document.getElementById('wsMarket').classList.toggle('active', ws === 'MARKET');
+      document.getElementById('wsPersonal').classList.toggle('active', ws === 'PERSONAL');
+      document.getElementById('wsAll').classList.toggle('active', ws === 'ALL');
+      renderCurrentTab();
+    }
+
+    function setDashFilter(f) {
+      dashFilter = f;
+      ['All','Pending','Partial','Paid','Echo'].forEach(k => {
+        const el = document.getElementById('dashFilter' + k);
+        if (el) el.classList.toggle('active', k.toUpperCase() === f);
+      });
+      renderDashboard();
+    }
+
+    function setShopFilter(f) {
+      shopFilter = f;
+      ['All','Occupied','Vacant'].forEach(k => {
+        const el = document.getElementById('shopFilter' + k);
+        if (el) el.classList.toggle('active', k.toUpperCase() === f);
+      });
+      renderShops();
+    }
+
+    function matchesWorkspace(isPersonalFlag) {
+      if (!canSeePersonal()) return !isPersonalFlag;
+      if (currentWorkspace === 'MARKET') return !isPersonalFlag;
+      if (currentWorkspace === 'PERSONAL') return Boolean(isPersonalFlag);
+      return true;
+    }
+
+    // ==================== FIREBASE FULL SYNC ====================
+    async function refreshData() {
+      if (!currentSession) return;
+      const btn = document.getElementById('syncBtn');
+      btn.classList.add('spinning');
+      try {
+        const root = await fetch(`${FIREBASE_BASE}/.json`).then(r => r.json()).catch(() => ({})) || {};
+
+        const shopsRaw = root.shops ? Object.entries(root.shops).map(([k, v]) => ({ id: k, ...v })) : [];
+        allShops = shopsRaw.filter(s => canSeePersonal() || !s.isPersonal)
+          .sort((a, b) => (a.shopNumber || '').localeCompare(b.shopNumber || '', undefined, { numeric: true }));
+
+        const tenantsRaw = root.tenants ? Object.entries(root.tenants).map(([k, v]) => ({ id: k, ...v })) : [];
+        const visibleTenants = tenantsRaw.filter(t => canSeePersonal() || !t.isPersonal);
+        allTenants = visibleTenants.filter(t => t.isActive !== false && !t.isDeleted)
+          .sort((a, b) => (a.shopNumber || a.name || '').localeCompare(b.shopNumber || b.name || '', undefined, { numeric: true }));
+        archivedTenants = visibleTenants.filter(t => t.isActive === false || t.isDeleted)
+          .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+        allRents = root.rents ? Object.entries(root.rents).map(([k, v]) => ({ id: k, ...v })) : [];
+        allSubAdmins = root.subadmins ? Object.entries(root.subadmins).map(([k, v]) => ({ id: k, ...v })) : [];
+        allEchoRecords = root.tenant_echo || {};
+        allActivityLogs = root.activity_logs ? Object.entries(root.activity_logs).map(([k, v]) => ({ id: k, ...v })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0)) : [];
+        allNotices = root.market_notices ? Object.entries(root.market_notices).map(([k, v]) => ({ id: k, ...v })).sort((a, b) => (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0) || (b.createdAt || 0) - (a.createdAt || 0)) : [];
+        allPmcTax = root.pmc_tax_clearances ? Object.entries(root.pmc_tax_clearances).map(([k, v]) => ({ financialYear: k, ...v })).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)) : [];
+
+        document.getElementById('noticeCountBadge').innerText = allNotices.length;
+        document.getElementById('archivedCountText').innerText = `${archivedTenants.length} Archived Tenants`;
+
+        renderCurrentTab();
+        showToast('Cloud Data Synced Live! ✓');
+      } catch (err) {
+        console.error(err);
+        showToast('Sync Error: Internet check karein');
+      } finally {
+        btn.classList.remove('spinning');
+      }
+    }
+
+    function renderCurrentTab() {
+      if (currentTab === 'dashboard') renderDashboard();
+      else if (currentTab === 'shops') renderShops();
+      else if (currentTab === 'tenants') renderTenantsTab();
+      else if (currentTab === 'subadmins') renderSubAdmins();
+      else if (currentTab === 'profile') { renderPortalHub(); renderPmcTaxList(); }
+    }
+
+    async function writeActivityLog(actionType, title, details, tenantId = '', shopId = '') {
+      if (!currentSession) return;
+      const logId = 'log_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+      const log = {
+        id: logId,
+        timestamp: Date.now(),
+        userName: currentSession.displayName + ' (Web)',
+        userRole: currentSession.role,
+        actionType, title, details,
+        authorDeviceId: 'web_admin',
+        tenantId, shopId
+      };
+      allActivityLogs.unshift(log);
+      await fetch(`${FIREBASE_BASE}/activity_logs/${logId}.json`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(log)
+      }).catch(() => {});
+    }
+
+    function getRentRecord(tenant, month, year) {
+      let r = allRents.find(x => x.tenantId === tenant.id && x.month === month && Number(x.year) === Number(year));
+      if (!r) {
+        const elec = Number(tenant.electricityBill) || 0;
+        const base = Number(tenant.monthlyRent) || 0;
+        const total = base + elec;
+        r = {
+          id: `rent_${tenant.id}_${month}_${year}`.replace(/\s+/g, '_'),
+          shopId: tenant.shopId || '',
+          shopNumber: tenant.shopNumber || '',
+          tenantId: tenant.id,
+          tenantName: tenant.name || '',
+          month, year,
+          amountDue: total,
+          amountPaid: 0,
+          pmcTax: 0,
+          electricityBill: elec,
+          prevMeterReading: Number(tenant.lastMeterReading) || 0,
+          currentMeterReading: Number(tenant.lastMeterReading) || 0,
+          electricityRatePerUnit: Number(tenant.electricityRatePerUnit) || 10,
+          status: 'PENDING',
+          dueDate: '10th',
+          paidDate: '',
+          paymentMode: 'CASH',
+          collectedBy: '',
+          receiptNumber: '',
+          notes: '',
+          isPersonal: Boolean(tenant.isPersonal),
+          updatedAt: Date.now()
+        };
+      }
+      return r;
+    }
+
+    function getEchoFor(tenantId, month, year) {
+      const key = `${month}_${year}_${tenantId}`.replace(/\s+/g, '_');
+      return allEchoRecords[key] || null;
+    }
+
+    function computeRentPending(r) {
+      return Math.max(0, (Number(r.amountDue) || 0) - (Number(r.amountPaid) || 0));
+    }
+
+    function getRentStatus(r) {
+      const due = Number(r.amountDue) || 0;
+      const paid = Number(r.amountPaid) || 0;
+      if (r.status === 'PAID' || (due > 0 && paid >= due)) return 'PAID';
+      if (paid > 0 && paid < due) return 'PARTIAL';
+      return 'PENDING';
+    }
+
+    // ==================== RENDER TAB 1: DASHBOARD ====================
+    function renderDashboard() {
+      const { month, year } = getSelectedMonthYear();
+      const q = (document.getElementById('dashSearchInput').value || '').toLowerCase().trim();
+
+      const wsTenants = allTenants.filter(t => matchesWorkspace(t.isPersonal));
+      const wsShops = allShops.filter(s => matchesWorkspace(s.isPersonal));
+
+      let collected = 0, dues = 0, paidCount = 0, pendingCount = 0, claimCount = 0;
+
+      const rows = wsTenants.map(t => {
+        const r = getRentRecord(t, month, year);
+        const echo = getEchoFor(t.id, month, year);
+        const status = getRentStatus(r);
+        const pending = computeRentPending(r);
+        const prevDues = Number(t.previousDues) || 0;
+        const hasClaim = Boolean(r.tenantClaimedPaid || (echo && echo.claimedPaid));
+        const promiseDate = r.promisedDate || (echo && echo.promisedDate) || '';
+        const promiseNote = r.promisedNote || (echo && echo.promisedNote) || '';
+        const claimNote = r.tenantClaimedNote || (echo && echo.claimedPaidNote) || '';
+
+        collected += Number(r.amountPaid) || 0;
+        dues += pending + prevDues;
+        if (status === 'PAID') paidCount++; else pendingCount++;
+        if (hasClaim && status !== 'PAID') claimCount++;
+
+        return { t, r, echo, status, pending, prevDues, hasClaim, promiseDate, promiseNote, claimNote };
+      });
+
+      document.getElementById('statCollected').innerText = formatCurrency(collected);
+      document.getElementById('statPaidCount').innerText = `${paidCount} of ${wsTenants.length} Paid`;
+      document.getElementById('statDues').innerText = formatCurrency(dues);
+      document.getElementById('statPendingCount').innerText = `${pendingCount} Pending • Tap breakdown`;
+      document.getElementById('statTenants').innerText = wsTenants.length;
+      document.getElementById('statClaimCount').innerText = claimCount > 0 ? `🛡️ ${claimCount} Claims to verify` : 'All verified';
+
+      const occShops = wsShops.filter(s => s.status === 'OCCUPIED' || s.tenantId).length;
+      document.getElementById('statShops').innerText = `${occShops}/${wsShops.length}`;
+      const pct = wsShops.length > 0 ? Math.round((occShops / wsShops.length) * 100) : 0;
+      document.getElementById('statOccupancy').innerText = `${pct}% Occupied`;
+
+      const filtered = rows.filter(({ t, status, hasClaim, promiseDate }) => {
+        if (dashFilter === 'PENDING' && status !== 'PENDING') return false;
+        if (dashFilter === 'PARTIAL' && status !== 'PARTIAL') return false;
+        if (dashFilter === 'PAID' && status !== 'PAID') return false;
+        if (dashFilter === 'ECHO' && !hasClaim && !promiseDate) return false;
+        if (q) {
+          const hay = `${t.name} ${t.businessName} ${t.shopNumber} ${t.phone}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const listEl = document.getElementById('dashboardList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">Is mahine / filter me koi kirayedaar record nahi mila.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(({ t, r, status, pending, prevDues, hasClaim, promiseDate, promiseNote, claimNote }) => {
+        const title = t.businessName || t.name;
+        const badgeCls = status === 'PAID' ? 'paid' : (status === 'PARTIAL' ? 'partial' : 'pending');
+        const badgeTxt = status === 'PAID' ? 'PAID ✓' : (status === 'PARTIAL' ? 'PARTIAL' : 'PENDING');
+        const units = Math.max(0, (Number(r.currentMeterReading) || 0) - (Number(r.prevMeterReading) || 0));
+
+        let echoHtml = '';
+        if (hasClaim && status !== 'PAID') {
+          echoHtml = `
+            <div class="echo-banner claim">
+              <div>🛡️ Tenant Claimed Paid${claimNote ? ': ' + esc(claimNote) : ''}</div>
+              <button class="btn-sm primary" style="padding:5px 9px;" onclick="verifyTenantEchoClaim('${esc(t.id)}')">✓ Verify</button>
+            </div>`;
+        } else if (promiseDate && status !== 'PAID') {
+          echoHtml = `
+            <div class="echo-banner promise">
+              <div>📅 Tenant Promised: ${esc(promiseDate)}${promiseNote ? ' (' + esc(promiseNote) + ')' : ''}</div>
+            </div>`;
+        }
+
+        let tagsHtml = '';
+        if (Number(r.electricityBill) > 0) {
+          tagsHtml += `<span class="meta-tag elec">⚡ Bijli: ${formatCurrency(r.electricityBill)}${units > 0 ? ` (${units} u)` : ''}</span>`;
+        }
+        if (Number(r.pmcTax) > 0) {
+          tagsHtml += `<span class="meta-tag tax">🏛️ PMC Tax: ${formatCurrency(r.pmcTax)}</span>`;
+        }
+        if (prevDues > 0) {
+          tagsHtml += `<span class="meta-tag due">⏳ Purana Baki: ${formatCurrency(prevDues)}</span>`;
+        }
+        if (r.paidDate) {
+          tagsHtml += `<span class="meta-tag">🗓️ ${esc(r.paidDate)} • ${esc(r.paymentMode || 'CASH')}</span>`;
+        }
+
+        return `
+          <div class="item-card">
+            <div class="card-top">
+              <div class="avatar-row">
+                <div class="avatar ${t.isPersonal ? 'flat' : ''}">${esc(title.charAt(0).toUpperCase())}</div>
+                <div class="title-box">
+                  <div class="title-main">${esc(title)}</div>
+                  <div class="title-sub">${esc(t.name)} • ${esc(t.shopNumber)}${t.phone ? ' • ' + esc(t.phone) : ''}</div>
+                </div>
+              </div>
+              <span class="badge ${badgeCls}">${badgeTxt}</span>
+            </div>
+
+            ${echoHtml}
+
+            <div class="ledger-strip">
+              <div class="ledger-cell"><span class="ledger-lbl">Kul Bill</span><span class="ledger-val">${formatCurrency(r.amountDue)}</span></div>
+              <div class="ledger-cell"><span class="ledger-lbl">Jama Raashi</span><span class="ledger-val green">${formatCurrency(r.amountPaid)}</span></div>
+              <div class="ledger-cell"><span class="ledger-lbl">Baaki Dues</span><span class="ledger-val ${pending > 0 ? 'red' : 'green'}">${formatCurrency(pending)}</span></div>
+            </div>
+
+            ${tagsHtml ? `<div class="meta-tags">${tagsHtml}</div>` : ''}
+
+            <div class="actions-row">
+              <button class="btn-sm primary" onclick="openCollectModal('${esc(t.id)}')">💰 Collect</button>
+              <button class="btn-sm amber" onclick="openCorrectModal('${esc(t.id)}')">✏️ Edit</button>
+              <button class="btn-sm blue" onclick="openPrintableReceipt('${esc(t.id)}')">🧾 Receipt</button>
+              <button class="btn-sm wa" onclick="sendWhatsAppReminder('${esc(t.id)}')">💬 Remind</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // ==================== COLLECT, CORRECT, VERIFY & RECEIPT ====================
+    function openCollectModal(tenantId) {
+      const { month, year } = getSelectedMonthYear();
+      const t = allTenants.find(x => x.id === tenantId);
+      if (!t) return;
+      const r = getRentRecord(t, month, year);
+      const pending = computeRentPending(r);
+      selectedRentForModal = { t, r };
+
+      document.getElementById('colTitle').innerText = `💰 Kiraya Jama: ${t.name}`;
+      document.getElementById('colDueInfo').innerHTML = `
+        <strong>${esc(t.businessName || t.name)} (${esc(t.shopNumber)})</strong><br>
+        Mahina: <b>${esc(month)} ${year}</b> | Kul Bill: <b>${formatCurrency(r.amountDue)}</b> | Jama: <b>${formatCurrency(r.amountPaid)}</b> | Baaki: <b style="color:var(--red);">${formatCurrency(pending)}</b>
+      `;
+      document.getElementById('colAmount').value = pending > 0 ? Math.round(pending) : Math.round(r.amountDue);
+      document.getElementById('colPmcTax').value = r.pmcTax || 0;
+      document.getElementById('colNotes').value = r.notes || '';
+      document.getElementById('collectModal').style.display = 'flex';
+    }
+
+    async function submitRentPayment() {
+      if (!selectedRentForModal || !currentSession) return;
+      const { t, r } = selectedRentForModal;
+      const paidNow = parseFloat(document.getElementById('colAmount').value) || 0;
+      const extraPmc = parseFloat(document.getElementById('colPmcTax').value) || 0;
+      const mode = document.getElementById('colMode').value;
+      const notes = document.getElementById('colNotes').value.trim();
+
+      if (paidNow <= 0) { alert('Kripya valid amount daalein.'); return; }
+
+      const pmcDelta = Math.max(0, extraPmc - (Number(r.pmcTax) || 0));
+      const newDue = (Number(r.amountDue) || 0) + pmcDelta;
+      const newPaid = (Number(r.amountPaid) || 0) + paidNow;
+      const newStatus = newPaid >= newDue ? 'PAID' : 'PARTIAL';
+
+      const updated = {
+        ...r,
+        amountDue: newDue,
+        amountPaid: newPaid,
+        pmcTax: extraPmc,
+        status: newStatus,
+        paidDate: new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }),
+        paymentMode: mode,
+        collectedBy: currentSession.displayName,
+        receiptNumber: r.receiptNumber || `NLM-${r.year}-${Math.floor(1000 + Math.random() * 9000)}`,
+        notes: notes,
+        tenantClaimedPaid: false,
+        updatedAt: Date.now()
+      };
+
+      await saveRentToFirebase(updated);
+      await writeActivityLog('COLLECT_RENT', `Rent Collected: ${t.shopNumber}`, `${formatCurrency(paidNow)} (${mode}) for ${t.name} [${r.month} ${r.year}]`, t.id, t.shopId || '');
+      closeModal('collectModal');
+      renderDashboard();
+      showToast(`Payment ${formatCurrency(paidNow)} Jama Ho Gaya! ✓`);
+    }
+
+    function openCorrectModal(tenantId) {
+      const { month, year } = getSelectedMonthYear();
+      const t = allTenants.find(x => x.id === tenantId);
+      if (!t) return;
+      const r = getRentRecord(t, month, year);
+      selectedRentForModal = { t, r };
+
+      document.getElementById('corTitle').innerText = `✏️ Sudhar: ${t.shopNumber} (${t.name})`;
+      document.getElementById('corAmountDue').value = r.amountDue || 0;
+      document.getElementById('corAmountPaid').value = r.amountPaid || 0;
+      document.getElementById('corElecBill').value = r.electricityBill || 0;
+      document.getElementById('corPmcTax').value = r.pmcTax || 0;
+      document.getElementById('corMode').value = r.paymentMode || 'CASH';
+      document.getElementById('corStatus').value = getRentStatus(r);
+      document.getElementById('corNotes').value = r.notes || '';
+      document.getElementById('correctModal').style.display = 'flex';
+    }
+
+    async function submitPaymentCorrection() {
+      if (!selectedRentForModal || !currentSession) return;
+      const { t, r } = selectedRentForModal;
+      const newDue = parseFloat(document.getElementById('corAmountDue').value) || 0;
+      const newPaid = parseFloat(document.getElementById('corAmountPaid').value) || 0;
+      const newElec = parseFloat(document.getElementById('corElecBill').value) || 0;
+      const newPmc = parseFloat(document.getElementById('corPmcTax').value) || 0;
+      const newMode = document.getElementById('corMode').value;
+      const newStatus = document.getElementById('corStatus').value;
+      const newNotes = document.getElementById('corNotes').value.trim();
+
+      const updated = {
+        ...r,
+        amountDue: newDue,
+        amountPaid: newPaid,
+        electricityBill: newElec,
+        pmcTax: newPmc,
+        paymentMode: newMode,
+        status: newStatus,
+        notes: newNotes,
+        updatedAt: Date.now()
+      };
+      await saveRentToFirebase(updated);
+      await writeActivityLog('CORRECT_PAYMENT', `Payment Corrected: ${t.shopNumber}`, `Due: ${formatCurrency(newDue)}, Paid: ${formatCurrency(newPaid)}, Status: ${newStatus}`, t.id, t.shopId || '');
+      closeModal('correctModal');
+      renderDashboard();
+      showToast('Payment record update ho gaya! ✓');
+    }
+
+    async function verifyTenantEchoClaim(tenantId) {
+      if (!currentSession) return;
+      const { month, year } = getSelectedMonthYear();
+      const t = allTenants.find(x => x.id === tenantId);
+      if (!t) return;
+      if (!confirm(`${t.name} (${t.shopNumber}) ka payment claim approve karke PAID mark karein?`)) return;
+
+      const r = getRentRecord(t, month, year);
+      const updated = {
+        ...r,
+        amountPaid: r.amountDue,
+        status: 'PAID',
+        paidDate: new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }),
+        collectedBy: currentSession.displayName,
+        receiptNumber: r.receiptNumber || `NLM-${year}-${Math.floor(1000 + Math.random() * 9000)}`,
+        tenantClaimedPaid: false,
+        updatedAt: Date.now()
+      };
+      await saveRentToFirebase(updated);
+      const echoKey = `${month}_${year}_${t.id}`.replace(/\s+/g, '_');
+      if (allEchoRecords[echoKey]) {
+        allEchoRecords[echoKey].claimedPaid = false;
+        await fetch(`${FIREBASE_BASE}/tenant_echo/${echoKey}/claimedPaid.json`, { method: 'PUT', body: 'false' }).catch(() => {});
+      }
+      await writeActivityLog('VERIFY_CLAIM', `Claim Verified: ${t.shopNumber}`, `Approved Tenant Echo claim for ${t.name} (${formatCurrency(r.amountDue)})`, t.id, t.shopId || '');
+      renderDashboard();
+      showToast('Payment Claim Approved & Verified! ✓');
+    }
+
+    async function saveRentToFirebase(rentObj) {
+      const idx = allRents.findIndex(x => x.id === rentObj.id);
+      if (idx >= 0) allRents[idx] = rentObj; else allRents.push(rentObj);
+      await fetch(`${FIREBASE_BASE}/rents/${rentObj.id}.json`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(rentObj)
+      });
+    }
+
+    function openPrintableReceipt(tenantId) {
+      const { month, year } = getSelectedMonthYear();
+      const t = allTenants.find(x => x.id === tenantId);
+      if (!t) return;
+      const r = getRentRecord(t, month, year);
+      const pending = computeRentPending(r);
+      const status = getRentStatus(r);
+      const baseRent = Math.max(0, (Number(r.amountDue) || 0) - (Number(r.electricityBill) || 0) - (Number(r.pmcTax) || 0));
+
+      const w = window.open('', '_blank');
+      w.document.write(`<!DOCTYPE html><html><head><title>Receipt ${esc(r.receiptNumber || t.shopNumber)}</title>
+      <style>body{font-family:Arial,sans-serif;padding:28px;color:#0F172A;max-width:640px;margin:auto;}
+      .hdr{background:#0A192F;color:#fff;padding:18px;border-bottom:4px solid #D97706;border-radius:10px 10px 0 0;}
+      .box{border:1px solid #CBD5E1;border-top:none;padding:18px;border-radius:0 0 10px 10px;}
+      table{width:100%;border-collapse:collapse;margin:14px 0;} td,th{border:1px solid #E2E8F0;padding:8px;text-align:left;font-size:13px;}
+      th{background:#F8FAFC;} .right{text-align:right;} .btn{background:#0A192F;color:#fff;border:none;padding:10px 18px;border-radius:8px;cursor:pointer;font-weight:bold;}
+      @media print{.no-print{display:none;}}</style></head><body>
+      <div class="hdr"><h2 style="margin:0;">NASEEB LAL MARKET</h2><div style="font-size:12px;color:#FDE68A;margin-top:4px;">OFFICIAL RENT RECEIPT • Mob: 7654138539</div></div>
+      <div class="box">
+        <p><b>Receipt No:</b> ${esc(r.receiptNumber || 'PENDING')} &nbsp;|&nbsp; <b>Period:</b> ${esc(month)} ${year} &nbsp;|&nbsp; <b>Status:</b> ${status}</p>
+        <p><b>Tenant:</b> ${esc(t.name)} ${t.businessName ? '(' + esc(t.businessName) + ')' : ''}<br><b>Unit:</b> ${esc(t.shopNumber)} &nbsp;|&nbsp; <b>Phone:</b> ${esc(t.phone || '—')}</p>
+        <table>
+          <tr><th>Particulars</th><th class="right">Amount</th></tr>
+          <tr><td>Base Rent (${esc(month)} ${year})</td><td class="right">${formatCurrency(baseRent)}</td></tr>
+          ${Number(r.electricityBill) > 0 ? `<tr><td>Electricity Bill (${r.prevMeterReading || 0} → ${r.currentMeterReading || 0})</td><td class="right">${formatCurrency(r.electricityBill)}</td></tr>` : ''}
+          ${Number(r.pmcTax) > 0 ? `<tr><td>PMC Property Tax</td><td class="right">${formatCurrency(r.pmcTax)}</td></tr>` : ''}
+          <tr><th>Total Bill</th><th class="right">${formatCurrency(r.amountDue)}</th></tr>
+          <tr><td>Amount Paid (${esc(r.paymentMode || 'CASH')} ${r.paidDate ? 'on ' + esc(r.paidDate) : ''})</td><td class="right" style="color:#059669;font-weight:bold;">${formatCurrency(r.amountPaid)}</td></tr>
+          <tr><th>Remaining Balance</th><th class="right" style="color:${pending > 0 ? '#DC2626' : '#059669'};">${formatCurrency(pending)}</th></tr>
+        </table>
+        <p style="font-size:12px;color:#64748B;">Collected By: ${esc(r.collectedBy || currentSession.displayName)} | Authorized Signatory: Vimal Kumar (Naseeb Lal Market)</p>
+        <button class="btn no-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+      </div></body></html>`);
+      w.document.close();
+    }
+
+    function sendWhatsAppReminder(tenantId) {
+      const { month, year } = getSelectedMonthYear();
+      const t = allTenants.find(x => x.id === tenantId);
+      if (!t) return;
+      const r = getRentRecord(t, month, year);
+      const pending = computeRentPending(r);
+      const baseRent = Math.max(0, (Number(r.amountDue) || 0) - (Number(r.electricityBill) || 0) - (Number(r.pmcTax) || 0));
+      const portalUrl = new URL(`./index.html?echo=${encodeURIComponent(t.id + '_' + month + '_' + year)}`, window.location.href).href;
+
+      let msg = `*Namaskar ${t.name} ji,*\n`;
+      msg += `Naseeb Lal Market (*${t.shopNumber}*) ka *${month} ${year}* ka kiraya vivran:\n\n`;
+      msg += `• Room/Shop Rent: ${formatCurrency(baseRent)}\n`;
+      if (Number(r.electricityBill) > 0) msg += `• Bijli Bill: ${formatCurrency(r.electricityBill)}\n`;
+      if (Number(r.pmcTax) > 0) msg += `• PMC Property Tax: ${formatCurrency(r.pmcTax)}\n`;
+      if (Number(t.previousDues) > 0) msg += `• Purana Baki (Arrears): ${formatCurrency(t.previousDues)}\n`;
+      msg += `• *Kul Bill:* ${formatCurrency(r.amountDue)}\n`;
+      if (Number(r.amountPaid) > 0) msg += `• Jama Ho Chuka (Partial): ${formatCurrency(r.amountPaid)}\n`;
+      msg += `• *Baaki Dues: ${formatCurrency(pending + (Number(t.previousDues) || 0))}*\n`;
+      if (r.notes) msg += `• Note: ${r.notes}\n`;
+      msg += `\n🌐 Apna online bill & receipt dekhein:\n${portalUrl}\n\n`;
+      msg += `Kripya baaki raashi samay par jama karayein.\nDhanyawaad,\n*Naseeb Lal Market (Vimal Kumar - 7654138539)*`;
+
+      const clean = (t.phone || '').replace(/[^0-9]/g, '');
+      const phone = clean.length === 10 ? '91' + clean : clean;
+      window.open(`https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // ==================== BATCH METER & EXCEL CSV ====================
+    function openBatchMeterModal() {
+      const wsTenants = allTenants.filter(t => matchesWorkspace(t.isPersonal));
+      const list = document.getElementById('meterList');
+      if (!wsTenants.length) { list.innerHTML = '<div class="empty-state">Koi tenant nahi mila.</div>'; }
+      else {
+        list.innerHTML = wsTenants.map(t => `
+          <div style="background:#F8FAFC;border:1px solid var(--border);padding:9px 10px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div style="min-width:0;">
+              <div style="font-weight:700;font-size:0.82rem;">${esc(t.shopNumber)} • ${esc(t.businessName || t.name)}</div>
+              <div style="font-size:0.7rem;color:var(--text-muted);">Prev: ${t.lastMeterReading || 0} | Rate: ₹${t.electricityRatePerUnit || 10}/u</div>
+            </div>
+            <input type="number" class="form-input meter-input" data-tid="${esc(t.id)}" style="width:96px;padding:7px 8px;font-weight:700;" placeholder="New Rdg">
+          </div>`).join('');
+      }
+      document.getElementById('meterModal').style.display = 'flex';
+    }
+
+    async function submitBatchMeters() {
+      const { month, year } = getSelectedMonthYear();
+      const inputs = document.querySelectorAll('.meter-input');
+      let count = 0;
+      for (const inp of inputs) {
+        const cur = parseFloat(inp.value);
+        if (isNaN(cur) || cur <= 0) continue;
+        const t = allTenants.find(x => x.id === inp.getAttribute('data-tid'));
+        if (!t) continue;
+        const prev = Number(t.lastMeterReading) || 0;
+        const rate = Number(t.electricityRatePerUnit) || 10;
+        const units = Math.max(0, cur - prev);
+        const elecBill = units * rate;
+
+        const r = getRentRecord(t, month, year);
+        const newDue = (Number(t.monthlyRent) || 0) + elecBill + (Number(r.pmcTax) || 0);
+        const updatedRent = {
+          ...r, prevMeterReading: prev, currentMeterReading: cur,
+          electricityRatePerUnit: rate, electricityBill: elecBill,
+          amountDue: newDue, updatedAt: Date.now()
+        };
+        await saveRentToFirebase(updatedRent);
+        t.lastMeterReading = cur;
+        await fetch(`${FIREBASE_BASE}/tenants/${t.id}/lastMeterReading.json`, { method: 'PUT', body: String(cur) });
+        count++;
+      }
+      if (count > 0) await writeActivityLog('METER_READING', `Batch Electricity Updated`, `Updated meter readings for ${count} units (${month} ${year})`);
+      closeModal('meterModal');
+      renderDashboard();
+      showToast(`${count} units ki meter reading save hui! ⚡`);
+    }
+
+    function exportMonthlyCsv() {
+      const { month, year } = getSelectedMonthYear();
+      const wsTenants = allTenants.filter(t => matchesWorkspace(t.isPersonal));
+      const rows = [['Shop No','Business','Tenant Name','Phone','Month','Year','Base Rent','Electricity Bill','PMC Tax','Total Due','Amount Paid','Pending Dues','Previous Arrears','Status','Payment Mode','Paid Date']];
+      wsTenants.forEach(t => {
+        const r = getRentRecord(t, month, year);
+        const pending = computeRentPending(r);
+        const base = Math.max(0, (Number(r.amountDue) || 0) - (Number(r.electricityBill) || 0) - (Number(r.pmcTax) || 0));
+        rows.push([t.shopNumber, t.businessName, t.name, t.phone, month, year, base, r.electricityBill || 0, r.pmcTax || 0, r.amountDue || 0, r.amountPaid || 0, pending, t.previousDues || 0, getRentStatus(r), r.paymentMode || '', r.paidDate || '']);
+      });
+      const csv = rows.map(r => r.map(v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `NaseebLalMarket_${month}_${year}_Report.csv`;
+      a.click();
+      showToast('Excel CSV Report Downloaded! 📊');
+    }
+
+    function openDuesBreakdownModal() {
+      const { month, year } = getSelectedMonthYear();
+      const wsTenants = allTenants.filter(t => matchesWorkspace(t.isPersonal));
+      const items = wsTenants.map(t => {
+        const r = getRentRecord(t, month, year);
+        const curDue = computeRentPending(r);
+        const prevDue = Number(t.previousDues) || 0;
+        return { t, r, curDue, prevDue, total: curDue + prevDue };
+      }).filter(x => x.total > 0).sort((a, b) => b.total - a.total);
+
+      const body = document.getElementById('duesBreakdownBody');
+      if (!items.length) {
+        body.innerHTML = '<div class="empty-state">🎉 Koi baaki dues nahi hai! Sab clear hai.</div>';
+      } else {
+        body.innerHTML = items.map(({ t, r, curDue, prevDue, total }) => `
+          <div style="border:1px solid var(--border);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div><strong>${esc(t.shopNumber)}</strong> • ${esc(t.businessName || t.name)}</div>
+              <strong style="color:var(--red);">${formatCurrency(total)}</strong>
+            </div>
+            <div style="font-size:0.74rem;color:var(--text-muted);">
+              ${month} Pending: ${formatCurrency(curDue)} ${Number(r.amountPaid) > 0 ? '(Partial Paid: ' + formatCurrency(r.amountPaid) + ')' : ''} ${prevDue > 0 ? ' • Opening Arrears: ' + formatCurrency(prevDue) : ''}
+            </div>
+            <div class="actions-row cols-2">
+              <button class="btn-sm primary" onclick="closeModal('duesModal');openCollectModal('${esc(t.id)}')">💰 Collect</button>
+              <button class="btn-sm wa" onclick="sendWhatsAppReminder('${esc(t.id)}')">💬 WhatsApp Reminder</button>
+            </div>
+          </div>`).join('');
+      }
+      document.getElementById('duesModal').style.display = 'flex';
+    }
+
+    // ==================== TAB 2: SHOPS ====================
+    function renderShops() {
+      const q = (document.getElementById('shopSearchInput').value || '').toLowerCase().trim();
+      const wsShops = allShops.filter(s => matchesWorkspace(s.isPersonal));
+      const occ = wsShops.filter(s => s.status === 'OCCUPIED' || s.tenantId).length;
+      document.getElementById('shopsSummaryText').innerText = `${wsShops.length} Total • ${occ} Occupied • ${wsShops.length - occ} Vacant`;
+
+      const filtered = wsShops.filter(s => {
+        const isOcc = s.status === 'OCCUPIED' || Boolean(s.tenantId);
+        if (shopFilter === 'OCCUPIED' && !isOcc) return false;
+        if (shopFilter === 'VACANT' && isOcc) return false;
+        if (q && !`${s.shopNumber} ${s.floor} ${s.tenantName || ''} ${s.electricityMeter || ''}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const el = document.getElementById('shopsList');
+      if (!filtered.length) { el.innerHTML = '<div class="empty-state">Koi shop nahi mili.</div>'; return; }
+
+      el.innerHTML = filtered.map(s => {
+        const isOcc = s.status === 'OCCUPIED' || Boolean(s.tenantId);
+        return `
+          <div class="item-card">
+            <div class="card-top">
+              <div class="avatar-row">
+                <div class="avatar ${s.isPersonal ? 'flat' : (isOcc ? '' : 'vacant')}">${s.isPersonal ? '🏠' : '🏪'}</div>
+                <div class="title-box">
+                  <div class="title-main">${esc(s.shopNumber)}</div>
+                  <div class="title-sub">${esc(s.floor || 'Ground Floor')} • ${esc(s.sizeSqFt || '200 sq.ft')}${s.tenantName ? ' • 👤 ' + esc(s.tenantName) : ''}</div>
+                </div>
+              </div>
+              <span class="badge ${isOcc ? 'paid' : 'muted'}">${isOcc ? 'OCCUPIED' : 'VACANT'}</span>
+            </div>
+            <div class="meta-tags">
+              <span class="meta-tag">Base Rent: ${formatCurrency(s.baseRent)}/mo</span>
+              <span class="meta-tag">Inc: ${s.incrementPercent || 5}% / ${s.incrementYears || 1}yr</span>
+              ${s.electricityMeter ? `<span class="meta-tag elec">⚡ Meter: ${esc(s.electricityMeter)}</span>` : ''}
+            </div>
+            ${isMaster() ? `
+              <div class="actions-row cols-2">
+                <button class="btn-sm blue" onclick="openShopModal('${esc(s.id)}')">✏️ Edit Shop</button>
+                <button class="btn-sm danger" onclick="deleteShop('${esc(s.id)}')">🗑️ Delete</button>
+              </div>` : ''}
+          </div>`;
+      }).join('');
+    }
+
+    function openShopModal(shopId) {
+      if (!isMaster()) return;
+      const s = shopId ? allShops.find(x => x.id === shopId) : null;
+      document.getElementById('shopModalTitle').innerText = s ? `✏️ Edit ${s.shopNumber}` : '🏪 Add New Shop / Flat';
+      document.getElementById('editShopId').value = s ? s.id : '';
+      document.getElementById('shopNum').value = s ? s.shopNumber : '';
+      document.getElementById('shopFloor').value = s ? (s.floor || 'Ground Floor') : 'Ground Floor';
+      document.getElementById('shopRent').value = s ? (s.baseRent || '') : '';
+      document.getElementById('shopSize').value = s ? (s.sizeSqFt || '200 sq.ft') : '200 sq.ft';
+      document.getElementById('shopMeter').value = s ? (s.electricityMeter || '') : '';
+      document.getElementById('shopType').value = s && s.isPersonal ? 'FLAT' : 'SHOP';
+      document.getElementById('shopIncYears').value = s ? (s.incrementYears || 1) : 1;
+      document.getElementById('shopIncPct').value = s ? (s.incrementPercent || 5) : 5;
+      document.getElementById('shopNotes').value = s ? (s.notes || '') : '';
+      document.getElementById('shopModal').style.display = 'flex';
+    }
+
+    async function submitShopForm() {
+      if (!isMaster()) return;
+      const id = document.getElementById('editShopId').value || ('shop_' + Date.now());
+      const existing = allShops.find(x => x.id === id);
+      const shopNumber = document.getElementById('shopNum').value.trim();
+      if (!shopNumber) { alert('Shop number daalein.'); return; }
+      const isFlat = document.getElementById('shopType').value === 'FLAT';
+
+      const shopObj = {
+        id, shopNumber,
+        floor: document.getElementById('shopFloor').value.trim() || 'Ground Floor',
+        sizeSqFt: document.getElementById('shopSize').value.trim() || '200 sq.ft',
+        baseRent: parseFloat(document.getElementById('shopRent').value) || 0,
+        maintenanceCharge: existing ? (existing.maintenanceCharge || 0) : 0,
+        tenantId: existing ? (existing.tenantId || null) : null,
+        tenantName: existing ? (existing.tenantName || null) : null,
+        status: existing ? (existing.status || 'VACANT') : 'VACANT',
+        electricityMeter: document.getElementById('shopMeter').value.trim(),
+        notes: document.getElementById('shopNotes').value.trim(),
+        incrementYears: parseInt(document.getElementById('shopIncYears').value, 10) || 1,
+        incrementPercent: parseFloat(document.getElementById('shopIncPct').value) || 5,
+        isPersonal: isFlat,
+        propertyType: isFlat ? 'FLAT' : 'SHOP',
+        ownerSubAdminId: '',
+        lastModifiedBy: currentSession.displayName,
+        updatedAt: Date.now()
+      };
+
+      await fetch(`${FIREBASE_BASE}/shops/${id}.json`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(shopObj) });
+      const idx = allShops.findIndex(x => x.id === id);
+      if (idx >= 0) allShops[idx] = shopObj; else allShops.push(shopObj);
+      await writeActivityLog(existing ? 'UPDATE_SHOP' : 'ADD_SHOP', `Shop ${existing ? 'Updated' : 'Added'}: ${shopNumber}`, `Base Rent: ${formatCurrency(shopObj.baseRent)}`, '', id);
+      closeModal('shopModal');
+      renderShops();
+      showToast('Shop save ho gaya! ✓');
+    }
+
+    async function deleteShop(shopId) {
+      if (!isMaster()) return;
+      const s = allShops.find(x => x.id === shopId);
+      if (!s || !confirm(`Kya aap ${s.shopNumber} ko delete karna chahte hain?`)) return;
+      await fetch(`${FIREBASE_BASE}/shops/${shopId}.json`, { method: 'DELETE' });
+      allShops = allShops.filter(x => x.id !== shopId);
+      await writeActivityLog('DELETE_SHOP', `Shop Deleted: ${s.shopNumber}`, `Removed shop unit`, '', shopId);
+      renderShops();
+      showToast('Shop delete ho gaya! 🗑️');
+    }
+
+    // ==================== TAB 3: TENANTS ====================
+    function renderTenantsTab() {
+      const q = (document.getElementById('tenantSearchInput').value || '').toLowerCase().trim();
+      const wsTenants = allTenants.filter(t => matchesWorkspace(t.isPersonal));
+      document.getElementById('tenantsSummaryText').innerText = `${wsTenants.length} Active Tenants`;
+
+      const filtered = wsTenants.filter(t => !q || `${t.name} ${t.businessName} ${t.shopNumber} ${t.phone}`.toLowerCase().includes(q));
+      const el = document.getElementById('tenantsTabList');
+      if (!filtered.length) { el.innerHTML = '<div class="empty-state">Koi tenant nahi mila.</div>'; return; }
+
+      el.innerHTML = filtered.map(t => {
+        const title = t.businessName || t.name;
+        const incPct = Number(t.incrementPercent) || 5;
+        const nextRent = Math.round((Number(t.monthlyRent) || 0) * (1 + incPct / 100));
+        return `
+          <div class="item-card">
+            <div class="card-top">
+              <div class="avatar-row">
+                <div class="avatar ${t.isPersonal ? 'flat' : ''}">${esc(title.charAt(0).toUpperCase())}</div>
+                <div class="title-box">
+                  <div class="title-main">${esc(title)}</div>
+                  <div class="title-sub">${esc(t.name)} • ${esc(t.shopNumber)} ${t.phone ? '• ' + esc(t.phone) : ''}</div>
+                </div>
+              </div>
+              <span class="badge navy">${esc(t.billingCycle || 'MONTHLY')}</span>
+            </div>
+            <div class="ledger-strip">
+              <div class="ledger-cell"><span class="ledger-lbl">Monthly Rent</span><span class="ledger-val">${formatCurrency(t.monthlyRent)}</span></div>
+              <div class="ledger-cell"><span class="ledger-lbl">Deposit</span><span class="ledger-val green">${formatCurrency(t.advanceDeposit)}</span></div>
+              <div class="ledger-cell"><span class="ledger-lbl">Prev Dues</span><span class="ledger-val ${(t.previousDues||0)>0?'red':''}">${formatCurrency(t.previousDues || 0)}</span></div>
+            </div>
+            <div class="meta-tags">
+              <span class="meta-tag">📈 Inc: ${incPct}% / ${t.incrementYears || 1}yr (Next: ${formatCurrency(nextRent)})</span>
+              <span class="meta-tag">⚡ Rate: ₹${t.electricityRatePerUnit || 10}/u</span>
+              ${t.joiningDate ? `<span class="meta-tag">📅 Joined: ${esc(t.joiningDate)}</span>` : ''}
+            </div>
+            <div class="actions-row">
+              <a class="btn-sm" href="tel:${esc(t.phone || '')}">📞 Call</a>
+              <button class="btn-sm wa" onclick="sendWhatsAppReminder('${esc(t.id)}')">💬 WA</button>
+              <button class="btn-sm blue" onclick="openTenantModal('${esc(t.id)}')">✏️ Edit</button>
+              ${isMaster() ? `<button class="btn-sm danger" onclick="archiveOrDeleteTenant('${esc(t.id)}')">📦 Remove</button>` : `<button class="btn-sm" disabled>🔒</button>`}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function openTenantModal(tenantId) {
+      const t = tenantId ? allTenants.find(x => x.id === tenantId) : null;
+      document.getElementById('tenantModalTitle').innerText = t ? `✏️ Edit: ${t.name}` : '➕ Naya Kirayedaar Jodein';
+      document.getElementById('editTenantId').value = t ? t.id : '';
+      document.getElementById('tenName').value = t ? t.name : '';
+      document.getElementById('tenBusiness').value = t ? (t.businessName || '') : '';
+      document.getElementById('tenPhone').value = t ? (t.phone || '') : '';
+      document.getElementById('tenShopNum').value = t ? (t.shopNumber || '') : '';
+      document.getElementById('tenRent').value = t ? (t.monthlyRent || '') : '';
+      document.getElementById('tenDeposit').value = t ? (t.advanceDeposit || 0) : 0;
+      document.getElementById('tenPrevDues').value = t ? (t.previousDues || 0) : 0;
+      document.getElementById('tenCycle').value = t ? (t.billingCycle || 'MONTHLY') : 'MONTHLY';
+      document.getElementById('tenIncYears').value = t ? (t.incrementYears || 1) : 1;
+      document.getElementById('tenIncPct').value = t ? (t.incrementPercent || 5) : 5;
+      document.getElementById('tenIsPersonal').value = (t && t.isPersonal) ? 'true' : 'false';
+      document.getElementById('tenElecRate').value = t ? (t.electricityRatePerUnit || 10) : 10;
+      document.getElementById('tenJoinDate').value = t ? (t.joiningDate || '') : new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
+      document.getElementById('tenIdProof').value = t ? (t.idProof || '') : '';
+      document.getElementById('tenNotes').value = t ? (t.notes || '') : '';
+      document.getElementById('tenantModal').style.display = 'flex';
+    }
+
+    async function submitTenantForm() {
+      if (!currentSession) return;
+      const id = document.getElementById('editTenantId').value || ('tenant_' + Date.now());
+      const existing = allTenants.find(x => x.id === id);
+      const name = document.getElementById('tenName').value.trim();
+      const shopNumber = document.getElementById('tenShopNum').value.trim();
+      const monthlyRent = parseFloat(document.getElementById('tenRent').value) || 0;
+      if (!name || !shopNumber || monthlyRent <= 0) { alert('Naam, Shop No aur Monthly Rent bharein.'); return; }
+
+      const isPersonal = document.getElementById('tenIsPersonal').value === 'true';
+      const tenantObj = {
+        id, name,
+        businessName: document.getElementById('tenBusiness').value.trim(),
+        phone: document.getElementById('tenPhone').value.trim(),
+        shopId: existing ? (existing.shopId || '') : '',
+        shopNumber,
+        assignedShopIds: existing ? (existing.assignedShopIds || []) : [],
+        numberOfShops: shopNumber.split(',').filter(s => s.trim()).length || 1,
+        advanceDeposit: parseFloat(document.getElementById('tenDeposit').value) || 0,
+        monthlyRent,
+        previousDues: parseFloat(document.getElementById('tenPrevDues').value) || 0,
+        incrementYears: parseInt(document.getElementById('tenIncYears').value, 10) || 1,
+        incrementPercent: parseFloat(document.getElementById('tenIncPct').value) || 5,
+        billingCycle: document.getElementById('tenCycle').value,
+        joiningDate: document.getElementById('tenJoinDate').value.trim(),
+        idProof: document.getElementById('tenIdProof').value.trim(),
+        isActive: true,
+        notes: document.getElementById('tenNotes').value.trim(),
+        electricityBill: existing ? (existing.electricityBill || 0) : 0,
+        lastMeterReading: existing ? (existing.lastMeterReading || 0) : 0,
+        electricityRatePerUnit: parseFloat(document.getElementById('tenElecRate').value) || 10,
+        isPersonal,
+        ownerSubAdminId: existing ? (existing.ownerSubAdminId || '') : '',
+        exitDate: '', exitReason: '',
+        lastModifiedBy: currentSession.displayName,
+        updatedAt: Date.now()
+      };
+
+      await fetch(`${FIREBASE_BASE}/tenants/${id}.json`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(tenantObj) });
+      const idx = allTenants.findIndex(x => x.id === id);
+      if (idx >= 0) allTenants[idx] = tenantObj; else allTenants.push(tenantObj);
+      await writeActivityLog(existing ? 'UPDATE_TENANT' : 'ADD_TENANT', `Tenant ${existing ? 'Updated' : 'Added'}: ${name}`, `${shopNumber} • Rent: ${formatCurrency(monthlyRent)}`, id);
+      closeModal('tenantModal');
+      renderTenantsTab();
+      showToast('Tenant safalta-purvak save hua! ✓');
+    }
+
+    async function archiveOrDeleteTenant(tenantId) {
+      if (!isMaster()) return;
+      const t = allTenants.find(x => x.id === tenantId);
+      if (!t) return;
+      const reason = prompt(`${t.name} (${t.shopNumber}) ko Archive karne ka reason likhein (Cancel dabane par kuch nahi hoga):`, 'Shop Vacated');
+      if (reason === null) return;
+
+      const updated = {
+        ...t,
+        isActive: false,
+        exitDate: new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }),
+        exitReason: reason || 'Exited',
+        lastModifiedBy: currentSession.displayName,
+        updatedAt: Date.now()
+      };
+      await fetch(`${FIREBASE_BASE}/tenants/${tenantId}.json`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(updated) });
+      allTenants = allTenants.filter(x => x.id !== tenantId);
+      archivedTenants.unshift(updated);
+      document.getElementById('archivedCountText').innerText = `${archivedTenants.length} Archived Tenants`;
+      await writeActivityLog('ARCHIVE_TENANT', `Tenant Archived: ${t.name}`, `Moved to Deleted Archive (${t.shopNumber}) — ${updated.exitReason}`, tenantId);
+      renderTenantsTab();
+      showToast('Tenant Archive Box me shift ho gaya! 📦');
+    }
+
+    // ==================== TAB 4: SUB-ADMINS (MASTER ONLY) ====================
+    function renderSubAdmins() {
+      if (!isMaster()) return;
+      const el = document.getElementById('subAdminsList');
+      if (!allSubAdmins.length) { el.innerHTML = '<div class="empty-state">Abhi koi Sub-Admin nahi bana hai. Upar "Add Sub-Admin" par click karein.</div>'; return; }
+
+      el.innerHTML = allSubAdmins.map(sa => `
+        <div class="item-card">
+          <div class="card-top">
+            <div class="avatar-row">
+              <div class="avatar">${esc((sa.name || sa.username || 'S').charAt(0).toUpperCase())}</div>
+              <div class="title-box">
+                <div class="title-main">${esc(sa.name || sa.username)}</div>
+                <div class="title-sub">User: <b>${esc(sa.username)}</b> ${sa.phone ? '• ' + esc(sa.phone) : ''}</div>
+              </div>
+            </div>
+            <span class="badge ${sa.isActive !== false ? 'paid' : 'pending'}">${sa.isActive !== false ? 'ACTIVE' : 'DISABLED'}</span>
+          </div>
+          <div class="meta-tags">
+            <span class="meta-tag">${sa.canManagePersonalTenants ? '🏠 Personal Access: YES' : '🏪 Market Only'}</span>
+            <span class="meta-tag">🕒 Last Active: ${sa.lastActiveAt ? formatDateNice(sa.lastActiveAt) : 'Never'}</span>
+          </div>
+          <div class="actions-row cols-3">
+            <button class="btn-sm blue" onclick="openSubAdminModal('${esc(sa.id)}')">✏️ Edit / Pass</button>
+            <button class="btn-sm amber" onclick="toggleSubAdminStatus('${esc(sa.id)}')">${sa.isActive !== false ? '⏸️ Disable' : '▶️ Enable'}</button>
+            <button class="btn-sm danger" onclick="deleteSubAdmin('${esc(sa.id)}')">🗑️ Delete</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function openSubAdminModal(saId) {
+      if (!isMaster()) return;
+      const sa = saId ? allSubAdmins.find(x => x.id === saId) : null;
+      document.getElementById('saModalTitle').innerText = sa ? `✏️ Edit Sub-Admin: ${sa.name}` : '🛡️ Add New Sub-Admin';
+      document.getElementById('editSaId').value = sa ? sa.id : '';
+      document.getElementById('saName').value = sa ? (sa.name || '') : '';
+      document.getElementById('saUsername').value = sa ? (sa.username || '') : '';
+      document.getElementById('saPassword').value = sa ? (sa.password || '') : '';
+      document.getElementById('saPhone').value = sa ? (sa.phone || '') : '';
+      document.getElementById('saCanPersonal').checked = Boolean(sa && sa.canManagePersonalTenants);
+      document.getElementById('saCanDelegate').checked = Boolean(sa && sa.canDelegateAuthority);
+      document.getElementById('saIsActive').checked = sa ? sa.isActive !== false : true;
+      document.getElementById('subAdminModal').style.display = 'flex';
+    }
+
+    async function submitSubAdminForm() {
+      if (!isMaster()) return;
+      const id = document.getElementById('editSaId').value || ('sa_' + Date.now());
+      const existing = allSubAdmins.find(x => x.id === id);
+      const name = document.getElementById('saName').value.trim();
+      const username = document.getElementById('saUsername').value.trim();
+      const password = document.getElementById('saPassword').value.trim();
+      if (!name || !username || password.length < 4) { alert('Name, Username aur kam se kam 4-letter Password bharein.'); return; }
+
+      const obj = {
+        id, username, password, name,
+        phone: document.getElementById('saPhone').value.trim(),
+        isActive: document.getElementById('saIsActive').checked,
+        canManagePersonalTenants: document.getElementById('saCanPersonal').checked,
+        canDelegateAuthority: document.getElementById('saCanDelegate').checked,
+        delegatedToUsernames: existing ? (existing.delegatedToUsernames || []) : [],
+        createdAt: existing ? (existing.createdAt || Date.now()) : Date.now(),
+        lastActiveAt: existing ? (existing.lastActiveAt || 0) : 0,
+        activeSessionId: existing ? (existing.activeSessionId || '') : ''
+      };
+      await fetch(`${FIREBASE_BASE}/subadmins/${id}.json`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(obj) });
+      const idx = allSubAdmins.findIndex(x => x.id === id);
+      if (idx >= 0) allSubAdmins[idx] = obj; else allSubAdmins.push(obj);
+      await writeActivityLog(existing ? 'EDIT_SUB_ADMIN' : 'CREATE_SUB_ADMIN', `Sub-Admin ${existing ? 'Updated' : 'Created'}: ${name}`, `Username: ${username}, Active: ${obj.isActive}`);
+      closeModal('subAdminModal');
+      renderSubAdmins();
+      showToast('Sub-Admin save ho gaya! 🛡️');
+    }
+
+    async function toggleSubAdminStatus(saId) {
+      if (!isMaster()) return;
+      const sa = allSubAdmins.find(x => x.id === saId);
+      if (!sa) return;
+      sa.isActive = !(sa.isActive !== false);
+      await fetch(`${FIREBASE_BASE}/subadmins/${saId}/isActive.json`, { method: 'PUT', body: String(sa.isActive) });
+      await writeActivityLog('TOGGLE_SUB_ADMIN', `Sub-Admin ${sa.isActive ? 'Enabled' : 'Disabled'}`, `${sa.name} (${sa.username})`);
+      renderSubAdmins();
+      showToast(sa.isActive ? 'Sub-Admin Activate ho gaya!' : 'Sub-Admin Disable ho gaya!');
+    }
+
+    async function deleteSubAdmin(saId) {
+      if (!isMaster()) return;
+      const sa = allSubAdmins.find(x => x.id === saId);
+      if (!sa || !confirm(`${sa.name} (${sa.username}) ko permanently delete karein?`)) return;
+      await fetch(`${FIREBASE_BASE}/subadmins/${saId}.json`, { method: 'DELETE' });
+      allSubAdmins = allSubAdmins.filter(x => x.id !== saId);
+      await writeActivityLog('DELETE_SUB_ADMIN', `Sub-Admin Deleted`, `${sa.name} (${sa.username})`);
+      renderSubAdmins();
+      showToast('Sub-Admin delete ho gaya! 🗑️');
+    }
+
+    // ==================== TAB 5: PROFILE HUB, PMC TAX, NOTICES, LOGS, ARCHIVE ====================
+    function renderPortalHub() {
+      const { month, year } = getSelectedMonthYear();
+      const q = (document.getElementById('portalHubSearch').value || '').toLowerCase().trim();
+      const list = allTenants.filter(t => !q || `${t.shopNumber} ${t.businessName} ${t.name}`.toLowerCase().includes(q));
+      const el = document.getElementById('portalHubList');
+      if (!list.length) { el.innerHTML = '<div class="empty-state">Koi shop nahi mili.</div>'; return; }
+
+      el.innerHTML = list.map(t => {
+        const url = new URL(`./index.html?echo=${encodeURIComponent(t.id + '_' + month + '_' + year)}`, window.location.href).href;
+        return `
+          <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:9px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:0.82rem;font-weight:800;color:var(--navy-dark);">${esc(t.shopNumber)} • ${esc(t.businessName || t.name)}</div>
+              <div style="font-size:0.7rem;color:var(--text-muted);">${esc(t.name)}</div>
+            </div>
+            <div style="display:flex;gap:5px;">
+              <a href="${url}" target="_blank" class="btn-sm blue" style="padding:6px 8px;">↗ Open</a>
+              <button class="btn-sm" style="padding:6px 8px;" onclick="navigator.clipboard.writeText('${url}');showToast('Link Copy Ho Gaya! 📋')">📋</button>
+              <button class="btn-sm wa" style="padding:6px 8px;" onclick="sendWhatsAppReminder('${esc(t.id)}')">💬</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderPmcTaxList() {
+      const el = document.getElementById('pmcTaxList');
+      if (!allPmcTax.length) { el.innerHTML = '<div style="font-size:0.78rem;color:var(--text-muted);">Abhi koi PMC Tax clearance record nahi hai.</div>'; return; }
+      el.innerHTML = allPmcTax.map(p => `
+        <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:9px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-weight:800;font-size:0.82rem;">FY ${esc(p.financialYear)} • ${formatCurrency(p.amountPaid)}</div>
+            <div style="font-size:0.71rem;color:var(--text-muted);">Receipt: ${esc(p.receiptNumber || '—')} • ${esc(p.paidDate || '')} (${esc(p.paymentMode || '')})</div>
+          </div>
+          <span class="badge paid">CLEARED ✓</span>
+        </div>`).join('');
+    }
+
+    function openPmcTaxModal() { document.getElementById('pmcTaxModal').style.display = 'flex'; }
+
+    async function submitPmcTax() {
+      const fy = document.getElementById('pmcFy').value.trim();
+      const amountPaid = parseFloat(document.getElementById('pmcAmount').value) || 0;
+      if (!fy || amountPaid <= 0) { alert('Financial Year aur Amount daalein.'); return; }
+      const rec = {
+        financialYear: fy, isPaid: true, amountPaid,
+        receiptNumber: document.getElementById('pmcReceipt').value.trim(),
+        paidDate: new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }),
+        paidBy: currentSession.displayName, paidByRole: currentSession.role,
+        paymentMode: document.getElementById('pmcMode').value,
+        notes: document.getElementById('pmcNotes').value.trim(),
+        updatedAt: Date.now()
+      };
+      await fetch(`${FIREBASE_BASE}/pmc_tax_clearances/${encodeURIComponent(fy)}.json`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(rec) });
+      allPmcTax = allPmcTax.filter(x => x.financialYear !== fy);
+      allPmcTax.unshift(rec);
+      await writeActivityLog('PMC_TAX', `PMC Tax Recorded (FY ${fy})`, `Paid ${formatCurrency(amountPaid)} (${rec.receiptNumber})`);
+      closeModal('pmcTaxModal');
+      renderPmcTaxList();
+      showToast('PMC Tax clearance save ho gaya! 🏛️');
+    }
+
+    function openNoticeModal() {
+      renderNoticesList();
+      document.getElementById('noticeModal').style.display = 'flex';
+    }
+
+    function renderNoticesList() {
+      const el = document.getElementById('noticesList');
+      if (!allNotices.length) { el.innerHTML = '<div class="empty-state">Abhi koi notice nahi hai.</div>'; return; }
+      el.innerHTML = allNotices.map(n => `
+        <div style="border:1px solid ${n.priority==='URGENT'?'#FECACA':'var(--border)'};background:${n.priority==='URGENT'?'#FEF2F2':'#FFFFFF'};border-radius:11px;padding:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:0.86rem;">${n.priority==='URGENT'?'🚨 ':''}${esc(n.title)}</strong>
+            ${isMaster() ? `<button class="btn-sm danger" style="padding:4px 7px;" onclick="deleteNotice('${esc(n.id)}')">🗑️</button>` : ''}
+          </div>
+          <p style="font-size:0.78rem;color:#334155;margin-top:4px;line-height:1.4;">${esc(n.message)}</p>
+          <div style="font-size:0.68rem;color:var(--text-muted);margin-top:5px;">By ${esc(n.authorName || 'Admin')} • ${formatDateNice(n.createdAt)}</div>
+        </div>`).join('');
+    }
+
+    async function publishNotice() {
+      if (!isMaster()) return;
+      const title = document.getElementById('noticeTitle').value.trim();
+      const message = document.getElementById('noticeMessage').value.trim();
+      if (!title || !message) { alert('Title aur message dono likhein.'); return; }
+      const id = 'notice_' + Date.now();
+      const notice = {
+        id, title, message, category: 'GENERAL',
+        priority: document.getElementById('noticePriority').value,
+        authorName: currentSession.displayName, authorRole: currentSession.role,
+        authorDeviceId: 'web_admin', dueDate: '', createdAt: Date.now(), isPinned: false, targetAudience: 'ALL'
+      };
+      await fetch(`${FIREBASE_BASE}/market_notices/${id}.json`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(notice) });
+      allNotices.unshift(notice);
+      document.getElementById('noticeTitle').value = '';
+      document.getElementById('noticeMessage').value = '';
+      document.getElementById('noticeCountBadge').innerText = allNotices.length;
+      renderNoticesList();
+      showToast('Notice publish ho gaya! 📢');
+    }
+
+    async function deleteNotice(id) {
+      if (!isMaster()) return;
+      await fetch(`${FIREBASE_BASE}/market_notices/${id}.json`, { method: 'DELETE' });
+      allNotices = allNotices.filter(x => x.id !== id);
+      document.getElementById('noticeCountBadge').innerText = allNotices.length;
+      renderNoticesList();
+      showToast('Notice deleted!');
+    }
+
+    function openActivityLogModal() {
+      const el = document.getElementById('activityList');
+      if (!allActivityLogs.length) { el.innerHTML = '<div class="empty-state">Koi activity log nahi mila.</div>'; }
+      else {
+        el.innerHTML = allActivityLogs.slice(0, 60).map(l => `
+          <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:9px 10px;">
+            <div style="display:flex;justify-content:space-between;gap:6px;">
+              <strong style="font-size:0.8rem;color:var(--navy-dark);">${esc(l.title || l.actionType || l.action)}</strong>
+              <span style="font-size:0.68rem;color:var(--text-muted);">${formatDateNice(l.timestamp)}</span>
+            </div>
+            <div style="font-size:0.74rem;color:#334155;margin-top:3px;">${esc(l.details)}</div>
+            <div style="font-size:0.68rem;color:var(--navy-primary);font-weight:700;margin-top:3px;">👤 ${esc(l.userName || l.performedBy || 'Admin')} (${esc(l.userRole || 'ADMIN')})</div>
+          </div>`).join('');
+      }
+      document.getElementById('activityModal').style.display = 'flex';
+    }
+
+    function openArchiveModal() {
+      if (!isMaster()) return;
+      renderArchiveList();
+      document.getElementById('archiveModal').style.display = 'flex';
+    }
+
+    function renderArchiveList() {
+      const el = document.getElementById('archiveList');
+      if (!archivedTenants.length) { el.innerHTML = '<div class="empty-state">Archive box khali hai.</div>'; return; }
+      el.innerHTML = archivedTenants.map(t => `
+        <div style="border:1px solid #FECACA;background:#FEF2F2;border-radius:11px;padding:10px;display:flex;flex-direction:column;gap:6px;">
+          <div><strong>${esc(t.name)}</strong> (${esc(t.shopNumber)})</div>
+          <div style="font-size:0.74rem;color:#991B1B;">Exit: ${esc(t.exitDate || '—')} • Reason: ${esc(t.exitReason || 'Archived')}</div>
+          <div class="actions-row cols-2">
+            <button class="btn-sm primary" onclick="restoreArchivedTenant('${esc(t.id)}')">♻️ Restore</button>
+            <button class="btn-sm danger" onclick="permanentlyDeleteTenant('${esc(t.id)}')">🗑️ Permanent Delete</button>
+          </div>
+        </div>`).join('');
+    }
+
+    async function restoreArchivedTenant(tenantId) {
+      if (!isMaster()) return;
+      const t = archivedTenants.find(x => x.id === tenantId);
+      if (!t) return;
+      const restored = { ...t, isActive: true, exitDate: '', exitReason: '', updatedAt: Date.now() };
+      await fetch(`${FIREBASE_BASE}/tenants/${tenantId}.json`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(restored) });
+      archivedTenants = archivedTenants.filter(x => x.id !== tenantId);
+      allTenants.push(restored);
+      document.getElementById('archivedCountText').innerText = `${archivedTenants.length} Archived Tenants`;
+      await writeActivityLog('RESTORE_TENANT', `Tenant Restored: ${t.name}`, `Restored to active (${t.shopNumber})`, tenantId);
+      renderArchiveList();
+      showToast('Tenant wapas active ho gaya! ♻️');
+    }
+
+    async function permanentlyDeleteTenant(tenantId) {
+      if (!isMaster()) return;
+      const t = archivedTenants.find(x => x.id === tenantId);
+      if (!t || !confirm(`WARNING: ${t.name} ko hamesha ke liye permanently delete karein?`)) return;
+      await fetch(`${FIREBASE_BASE}/tenants/${tenantId}.json`, { method: 'DELETE' });
+      archivedTenants = archivedTenants.filter(x => x.id !== tenantId);
+      document.getElementById('archivedCountText').innerText = `${archivedTenants.length} Archived Tenants`;
+      await writeActivityLog('PERMANENT_DELETE_TENANT', `Tenant Permanently Deleted`, `${t.name} (${t.shopNumber})`, tenantId);
+      renderArchiveList();
+      showToast('Tenant permanently delete ho gaya! 🗑️');
+    }
+
+    // ==================== BOOTSTRAP ====================
     window.addEventListener('DOMContentLoaded', async () => {
-      document.body.style.paddingBottom = '0px';
       const restored = await restoreSavedSession();
       if (!restored) {
         document.getElementById('loginScreen').style.display = 'flex';
