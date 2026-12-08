@@ -232,7 +232,20 @@
 
     /* Quick Actions Grid */
     .quick-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    @media (min-width: 600px) { .quick-actions { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 600px) { .quick-actions { grid-template-columns: repeat(3, 1fr); } }
+    .actions-row.cols-5 { grid-template-columns: repeat(5, 1fr); }
+    .doc-preview {
+      background: #0F172A; color: #E2E8F0; border-radius: 10px; padding: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem;
+      line-height: 1.45; white-space: pre-wrap; max-height: 240px; overflow-y: auto;
+      border: 1px solid #334155;
+    }
+    .shop-pick-chips { display: flex; flex-wrap: wrap; gap: 5px; max-height: 92px; overflow-y: auto; padding: 4px 0; }
+    .shop-pick-chip {
+      border: 1px solid var(--border); background: #F8FAFC; color: var(--navy-dark);
+      border-radius: 8px; padding: 4px 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .shop-pick-chip.selected { background: var(--navy-dark); color: #FDE68A; border-color: var(--navy-dark); }
 
     .btn-action {
       background: #FFFFFF;
@@ -638,10 +651,12 @@
           </div>
         </div>
 
-        <!-- Quick Tools -->
+        <!-- Quick Tools (Full Android Parity) -->
         <div class="quick-actions">
+          <button class="btn-action green-btn" onclick="openBatchReminderModal()">📨 Batch Remind</button>
           <button class="btn-action gold-btn" onclick="openBatchMeterModal()">⚡ Batch Meter</button>
-          <button class="btn-action green-btn" onclick="exportMonthlyCsv()">📊 Excel CSV</button>
+          <button class="btn-action blue-btn" onclick="openDocsReportModal()">📝 Docs Report</button>
+          <button class="btn-action" onclick="exportMonthlyCsv()">📊 Excel CSV</button>
           <button class="btn-action blue-btn" onclick="openNoticeModal()">📢 Notices (<span id="noticeCountBadge">0</span>)</button>
           <button class="btn-action" onclick="openActivityLogModal()">📜 Audit Log</button>
         </div>
@@ -726,12 +741,29 @@
         <div class="card" style="background:linear-gradient(135deg,#0A192F,#1E3A8A);color:#FFFFFF;border:none;">
           <div style="display:flex;align-items:center;gap:12px;">
             <div style="width:50px;height:50px;border-radius:14px;background:rgba(253,230,138,0.18);border:1.5px solid #FDE68A;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">🛡️</div>
-            <div style="flex:1;">
+            <div style="flex:1;min-width:0;">
               <div style="font-size:1.05rem;font-weight:800;" id="profileName">Vimal Kumar</div>
               <div style="font-size:0.78rem;color:#FDE68A;font-weight:700;" id="profileRole">Master Administrator</div>
-              <div style="font-size:0.72rem;color:#CBD5E1;" id="profileMeta">Firebase Realtime Sync Connected ●</div>
+              <div style="font-size:0.72rem;color:#CBD5E1;" id="profileContactLine">📞 Contact: 7654138539</div>
+              <div style="font-size:0.7rem;color:#93C5FD;margin-top:2px;" id="profileMeta">Firebase Realtime Sync Connected ● Auto-Sync ON</div>
+            </div>
+            <button class="btn-sm amber master-only" style="padding:7px 9px;" onclick="openEditAdminModal()">✏️ Edit</button>
+          </div>
+        </div>
+
+        <!-- Sub-Admin Delegation Card (Visible for Sub-Admins with Delegation Rights) -->
+        <div class="card" id="delegationCard" style="display:none;flex-direction:column;gap:10px;border-color:#99F6E4;background:#F0FDFA;">
+          <div class="section-header">
+            <div>
+              <div class="section-title" style="color:#0F766E;">🤝 Delegate Authority</div>
+              <div class="section-sub">Apne personal flats ka access dusre sub-admin ko dein</div>
             </div>
           </div>
+          <div style="display:flex;gap:6px;">
+            <input type="text" id="delegateUsernameInput" class="form-input" style="flex:1;" placeholder="Sub-admin username (e.g. amit_admin)">
+            <button class="btn-primary" style="background:#0F766E;padding:8px 12px;" onclick="addDelegatedUser()">+ Add</button>
+          </div>
+          <div id="delegatedUsersList" style="display:flex;flex-direction:column;gap:6px;"></div>
         </div>
 
         <!-- Shop-wise Tenant Echo Portals Hub -->
@@ -769,6 +801,17 @@
               <div class="section-sub" style="color:#B91C1C;" id="archivedCountText">0 Archived Tenants</div>
             </div>
             <button class="btn-sm danger" onclick="openArchiveModal()">Open Archive</button>
+          </div>
+        </div>
+
+        <!-- Master Only: Broadcast Android App Update -->
+        <div class="card master-only" style="background:#FFFBEB;border-color:#FDE68A;display:flex;flex-direction:column;gap:10px;">
+          <div class="section-header">
+            <div>
+              <div class="section-title" style="color:#92400E;">🚀 Broadcast Android App Update</div>
+              <div class="section-sub" style="color:#B45309;" id="appVersionSummary">Current Live Broadcast: Loading...</div>
+            </div>
+            <button class="btn-sm amber" onclick="openAppUpdateModal()">Publish Update</button>
           </div>
         </div>
 
@@ -970,6 +1013,10 @@
             <input type="text" id="tenBusiness" class="form-input" placeholder="Kumar Garments">
           </div>
         </div>
+        <div class="form-group">
+          <label class="form-label">Quick Select Vacant Shop(s) (Tap to assign)</label>
+          <div id="tenantShopPickerChips" class="shop-pick-chips"></div>
+        </div>
         <div class="form-grid-2">
           <div class="form-group">
             <label class="form-label">Phone Number</label>
@@ -1090,22 +1137,38 @@
       </div>
     </div>
 
-    <!-- Modal 8: Notices Board -->
+    <!-- Modal 8: Notices Board (Enhanced with Categories, Due Date & WA Share) -->
     <div class="modal-backdrop" id="noticeModal">
       <div class="modal-card">
         <div class="modal-title"><span>📢 Market Notice Board</span><button class="btn-close" onclick="closeModal('noticeModal')">✕</button></div>
+        <div class="chips-row" id="noticeCatFilters">
+          <button class="chip active" onclick="setNoticeCatFilter('ALL', this)">All</button>
+          <button class="chip" onclick="setNoticeCatFilter('PMC_TAX', this)">🏛️ PMC Tax</button>
+          <button class="chip" onclick="setNoticeCatFilter('ELECTRICITY', this)">⚡ Bijli</button>
+          <button class="chip" onclick="setNoticeCatFilter('RENT', this)">💰 Kiraya</button>
+          <button class="chip" onclick="setNoticeCatFilter('GENERAL', this)">📢 Suchna</button>
+        </div>
         <div class="master-only" style="background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;">
           <input type="text" id="noticeTitle" class="form-input" placeholder="Notice Title (e.g. Bijli Bill Last Date)">
           <textarea id="noticeMessage" class="form-input" rows="2" placeholder="Notice ka pura sandesh likhein..."></textarea>
           <div class="form-grid-2">
+            <select id="noticeCategory" class="form-input">
+              <option value="GENERAL">📢 General Suchna</option>
+              <option value="RENT">💰 Rent Notice</option>
+              <option value="ELECTRICITY">⚡ Electricity</option>
+              <option value="PMC_TAX">🏛️ PMC Tax</option>
+            </select>
             <select id="noticePriority" class="form-input">
               <option value="NORMAL">Normal</option>
               <option value="URGENT">Urgent 🚨</option>
             </select>
-            <button class="btn-primary gold" onclick="publishNotice()">📢 Publish</button>
+          </div>
+          <div class="form-grid-2">
+            <input type="text" id="noticeDueDate" class="form-input" placeholder="Due Date (Optional)">
+            <button class="btn-primary gold" onclick="publishNotice()">📢 Publish Notice</button>
           </div>
         </div>
-        <div id="noticesList" style="display:flex;flex-direction:column;gap:8px;max-height:48vh;overflow-y:auto;"></div>
+        <div id="noticesList" style="display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto;"></div>
       </div>
     </div>
 
@@ -1161,6 +1224,121 @@
       </div>
     </div>
 
+    <!-- Modal 12: Batch SMS & WhatsApp Sequential Queue -->
+    <div class="modal-backdrop" id="batchReminderModal">
+      <div class="modal-card">
+        <div class="modal-title"><span>📨 Batch Rent Reminders Queue</span><button class="btn-close" onclick="closeModal('batchReminderModal')">✕</button></div>
+        <div id="batchRemSummary" style="font-size:0.78rem;color:var(--text-muted);font-weight:600;"></div>
+        <div class="workspace-toggle">
+          <button class="ws-btn active" id="remChanWa" onclick="setBatchRemChannel('WHATSAPP')">💬 WhatsApp Queue</button>
+          <button class="ws-btn" id="remChanSms" onclick="setBatchRemChannel('SMS')">✉️ Native SMS Queue</button>
+        </div>
+        <button class="btn-primary green" id="batchRemNextBtn" onclick="sendNextQueuedReminder()">▶ Next Pending Tenant ko Bhejein</button>
+        <div id="batchRemList" style="display:flex;flex-direction:column;gap:7px;max-height:48vh;overflow-y:auto;"></div>
+      </div>
+    </div>
+
+    <!-- Modal 13: Individual Electricity Meter Calculator -->
+    <div class="modal-backdrop" id="singleMeterModal">
+      <div class="modal-card">
+        <div class="modal-title"><span id="smTitle">⚡ Electricity Meter Reading</span><button class="btn-close" onclick="closeModal('singleMeterModal')">✕</button></div>
+        <div style="background:#F0FDFA;border:1px solid #99F6E4;color:#0F766E;padding:8px 10px;border-radius:9px;font-size:0.75rem;font-weight:700;">
+          Formula: (Current Reading − Previous Reading) × Rate/Unit
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Previous Reading</label>
+            <input type="number" id="smPrev" class="form-input" oninput="updateSingleMeterCalc()">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Rate / Unit (₹)</label>
+            <input type="number" id="smRate" class="form-input" value="10" oninput="updateSingleMeterCalc()">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Current Reading (New) *</label>
+          <input type="number" id="smCur" class="form-input" placeholder="e.g. 1350" oninput="updateSingleMeterCalc()">
+        </div>
+        <div id="smCalcPreview" style="background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:10px;font-size:0.82rem;line-height:1.5;"></div>
+        <button class="btn-primary gold" onclick="submitSingleMeter()">⚡ Meter Bill Save Karein</button>
+      </div>
+    </div>
+
+    <!-- Modal 14: Tenant Full Ledger History & Agreement Doc -->
+    <div class="modal-backdrop" id="tenantHistoryModal">
+      <div class="modal-card">
+        <div class="modal-title"><span id="thTitle">📜 Tenant Ledger & Agreement</span><button class="btn-close" onclick="closeModal('tenantHistoryModal')">✕</button></div>
+        <div id="thStats" style="background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:10px;font-size:0.78rem;line-height:1.5;"></div>
+        <div style="font-size:0.74rem;font-weight:800;color:var(--navy-dark);">MONTH-BY-MONTH PAYMENT HISTORY</div>
+        <div id="thLedgerList" style="display:flex;flex-direction:column;gap:6px;max-height:200px;overflow-y:auto;"></div>
+        <div style="font-size:0.74rem;font-weight:800;color:var(--navy-dark);">GOOGLE DOCS / AGREEMENT SUMMARY PREVIEW</div>
+        <div id="thDocPreview" class="doc-preview"></div>
+        <div class="actions-row cols-3">
+          <button class="btn-sm primary" onclick="copyTenantDocText()">📋 Copy Text</button>
+          <button class="btn-sm wa" onclick="shareTenantDocWa()">💬 WhatsApp</button>
+          <button class="btn-sm blue" onclick="printTenantDoc()">🖨️ Print/PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 15: Monthly Google Docs Text Report -->
+    <div class="modal-backdrop" id="docsReportModal">
+      <div class="modal-card">
+        <div class="modal-title"><span>📝 Monthly Report (Google Docs Format)</span><button class="btn-close" onclick="closeModal('docsReportModal')">✕</button></div>
+        <div id="monthlyDocPreview" class="doc-preview"></div>
+        <div class="actions-row cols-3">
+          <button class="btn-sm primary" onclick="copyMonthlyDocText()">📋 Copy Docs</button>
+          <button class="btn-sm green" onclick="downloadMonthlyDocTxt()">⬇️ Save .TXT</button>
+          <button class="btn-sm blue" onclick="printMonthlyDoc()">🖨️ Print/PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 16: Edit Admin Profile & Reminder Contact -->
+    <div class="modal-backdrop" id="editAdminModal">
+      <div class="modal-card">
+        <div class="modal-title"><span>✏️ Edit Master Admin Contact</span><button class="btn-close" onclick="closeModal('editAdminModal')">✕</button></div>
+        <div class="form-group">
+          <label class="form-label">Admin Display Name</label>
+          <input type="text" id="admNameInput" class="form-input" placeholder="Vimal Kumar">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Reminder Contact Phone</label>
+          <input type="tel" id="admPhoneInput" class="form-input" placeholder="7654138539">
+        </div>
+        <button class="btn-primary" onclick="saveAdminProfile()">✓ Save Contact Details</button>
+      </div>
+    </div>
+
+    <!-- Modal 17: Broadcast Android App Update (Master Only) -->
+    <div class="modal-backdrop" id="appUpdateModal">
+      <div class="modal-card">
+        <div class="modal-title"><span>🚀 Broadcast Android App Update</span><button class="btn-close" onclick="closeModal('appUpdateModal')">✕</button></div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Version Name</label>
+            <input type="text" id="updVerName" class="form-input" placeholder="e.g. 2.5.0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Version Code</label>
+            <input type="number" id="updVerCode" class="form-input" placeholder="e.g. 12">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">APK Download URL</label>
+          <input type="url" id="updApkUrl" class="form-input" placeholder="https://github.com/vimal8533/Naseeblalapk/releases">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Release Notes</label>
+          <textarea id="updNotes" class="form-input" rows="2" placeholder="Kya naya hai is update me..."></textarea>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="updMandatory"> Force / Mandatory Update
+        </label>
+        <button class="btn-primary gold" onclick="publishAppUpdate()">🚀 Broadcast Update Live</button>
+      </div>
+    </div>
+
   </div> <!-- End #appShell -->
 
   <div id="toast" class="toast">Done!</div>
@@ -1190,6 +1368,26 @@
     let allPmcTax = [];
 
     let selectedRentForModal = null;
+    let appVersionInfo = null;
+    let noticeCatFilter = 'ALL';
+    let batchRemChannel = 'WHATSAPP';
+    let batchRemSentMap = {};
+    let selectedTenantForMeter = null;
+    let currentTenantDocText = '';
+    let currentTenantDocObj = null;
+    let currentMonthlyDocText = '';
+    let selectedShopIdsInModal = [];
+    let autoSyncTimer = null;
+
+    function getAdminProfilePrefs() {
+      try {
+        const p = JSON.parse(localStorage.getItem('nlm_admin_profile_v1') || '{}');
+        return {
+          name: p.name || 'Vimal Kumar',
+          phone: p.phone || '7654138539'
+        };
+      } catch (e) { return { name: 'Vimal Kumar', phone: '7654138539' }; }
+    }
 
     // Detect iPhone Safari (non-installed)
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
@@ -1328,10 +1526,16 @@
       document.getElementById('loginScreen').style.display = 'none';
       document.getElementById('appShell').style.display = 'block';
 
+      const prefs = getAdminProfilePrefs();
+      if (session.role === 'ADMIN') {
+        session.displayName = prefs.name;
+        session.phone = prefs.phone;
+      }
       const roleLabel = session.role === 'ADMIN' ? 'Master Admin' : 'Sub Admin';
       document.getElementById('loggedInUserBadge').innerText = `${session.displayName} • ${roleLabel}`;
       document.getElementById('profileName').innerText = session.displayName;
       document.getElementById('profileRole').innerText = session.role === 'ADMIN' ? 'Master Administrator (Full Control)' : `Sub-Admin (${session.username})`;
+      document.getElementById('profileContactLine').innerText = `📞 Reminder Contact: ${session.phone || prefs.phone}`;
 
       // Toggle Master-only UI
       document.querySelectorAll('.master-only').forEach(el => {
@@ -1353,10 +1557,15 @@
       document.getElementById('loginPassword').value = '';
       initDynamicMonthSelector();
       switchTab('dashboard');
-      refreshData();
+      refreshData(false);
+      clearInterval(autoSyncTimer);
+      autoSyncTimer = setInterval(() => {
+        if (currentSession && !document.hidden) refreshData(true);
+      }, 30000);
     }
 
     function handleLogout() {
+      clearInterval(autoSyncTimer);
       currentSession = null;
       localStorage.removeItem(SESSION_KEY);
       allShops = []; allTenants = []; archivedTenants = []; allRents = []; allSubAdmins = []; allActivityLogs = []; allNotices = []; allPmcTax = []; allEchoRecords = {};
@@ -1464,10 +1673,10 @@
     }
 
     // ==================== FIREBASE FULL SYNC ====================
-    async function refreshData() {
+    async function refreshData(silent = false) {
       if (!currentSession) return;
       const btn = document.getElementById('syncBtn');
-      btn.classList.add('spinning');
+      if (!silent) btn.classList.add('spinning');
       try {
         const root = await fetch(`${FIREBASE_BASE}/.json`).then(r => r.json()).catch(() => ({})) || {};
 
@@ -1488,15 +1697,25 @@
         allActivityLogs = root.activity_logs ? Object.entries(root.activity_logs).map(([k, v]) => ({ id: k, ...v })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0)) : [];
         allNotices = root.market_notices ? Object.entries(root.market_notices).map(([k, v]) => ({ id: k, ...v })).sort((a, b) => (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0) || (b.createdAt || 0) - (a.createdAt || 0)) : [];
         allPmcTax = root.pmc_tax_clearances ? Object.entries(root.pmc_tax_clearances).map(([k, v]) => ({ financialYear: k, ...v })).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)) : [];
+        appVersionInfo = root.app_version_info || null;
 
         document.getElementById('noticeCountBadge').innerText = allNotices.length;
         document.getElementById('archivedCountText').innerText = `${archivedTenants.length} Archived Tenants`;
+        const nowStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        document.getElementById('profileMeta').innerText = `Live Synced: ${nowStr} ● Auto-Sync (30s)`;
+        const verEl = document.getElementById('appVersionSummary');
+        if (verEl) {
+          verEl.innerText = appVersionInfo && appVersionInfo.latestVersionName
+            ? `Live Broadcast: v${appVersionInfo.latestVersionName} (Code ${appVersionInfo.latestVersionCode || 1})`
+            : 'No update broadcast published yet';
+        }
 
+        renderDelegationCard();
         renderCurrentTab();
-        showToast('Cloud Data Synced Live! ✓');
+        if (!silent) showToast('Cloud Data Synced Live! ✓');
       } catch (err) {
         console.error(err);
-        showToast('Sync Error: Internet check karein');
+        if (!silent) showToast('Sync Error: Internet check karein');
       } finally {
         btn.classList.remove('spinning');
       }
@@ -1507,7 +1726,7 @@
       else if (currentTab === 'shops') renderShops();
       else if (currentTab === 'tenants') renderTenantsTab();
       else if (currentTab === 'subadmins') renderSubAdmins();
-      else if (currentTab === 'profile') { renderPortalHub(); renderPmcTaxList(); }
+      else if (currentTab === 'profile') { renderPortalHub(); renderPmcTaxList(); renderDelegationCard(); }
     }
 
     async function writeActivityLog(actionType, title, details, tenantId = '', shopId = '') {
@@ -1695,11 +1914,12 @@
 
             ${tagsHtml ? `<div class="meta-tags">${tagsHtml}</div>` : ''}
 
-            <div class="actions-row">
+            <div class="actions-row cols-5">
               <button class="btn-sm primary" onclick="openCollectModal('${esc(t.id)}')">💰 Collect</button>
-              <button class="btn-sm amber" onclick="openCorrectModal('${esc(t.id)}')">✏️ Edit</button>
-              <button class="btn-sm blue" onclick="openPrintableReceipt('${esc(t.id)}')">🧾 Receipt</button>
-              <button class="btn-sm wa" onclick="sendWhatsAppReminder('${esc(t.id)}')">💬 Remind</button>
+              <button class="btn-sm amber" onclick="openSingleMeterModal('${esc(t.id)}')">⚡ Meter</button>
+              <button class="btn-sm" onclick="openCorrectModal('${esc(t.id)}')">✏️ Edit</button>
+              <button class="btn-sm blue" onclick="openPrintableReceipt('${esc(t.id)}')">🧾 Bill</button>
+              <button class="btn-sm wa" onclick="sendWhatsAppReminder('${esc(t.id)}')">💬 WA</button>
             </div>
           </div>`;
       }).join('');
@@ -1882,14 +2102,13 @@
       w.document.close();
     }
 
-    function sendWhatsAppReminder(tenantId) {
-      const { month, year } = getSelectedMonthYear();
-      const t = allTenants.find(x => x.id === tenantId);
-      if (!t) return;
-      const r = getRentRecord(t, month, year);
+    function buildReminderMessage(t, r, month, year) {
       const pending = computeRentPending(r);
       const baseRent = Math.max(0, (Number(r.amountDue) || 0) - (Number(r.electricityBill) || 0) - (Number(r.pmcTax) || 0));
       const portalUrl = new URL(`./index.html?echo=${encodeURIComponent(t.id + '_' + month + '_' + year)}`, window.location.href).href;
+      const prefs = getAdminProfilePrefs();
+      const senderName = (currentSession && currentSession.displayName) ? currentSession.displayName : prefs.name;
+      const senderPhone = (currentSession && currentSession.phone) ? currentSession.phone : prefs.phone;
 
       let msg = `*Namaskar ${t.name} ji,*\n`;
       msg += `Naseeb Lal Market (*${t.shopNumber}*) ka *${month} ${year}* ka kiraya vivran:\n\n`;
@@ -1902,11 +2121,31 @@
       msg += `• *Baaki Dues: ${formatCurrency(pending + (Number(t.previousDues) || 0))}*\n`;
       if (r.notes) msg += `• Note: ${r.notes}\n`;
       msg += `\n🌐 Apna online bill & receipt dekhein:\n${portalUrl}\n\n`;
-      msg += `Kripya baaki raashi samay par jama karayein.\nDhanyawaad,\n*Naseeb Lal Market (Vimal Kumar - 7654138539)*`;
+      msg += `Kripya baaki raashi samay par jama karayein.\nDhanyawaad,\n*Naseeb Lal Market (${senderName} - ${senderPhone})*`;
+      return msg;
+    }
 
+    function sendWhatsAppReminder(tenantId) {
+      const { month, year } = getSelectedMonthYear();
+      const t = allTenants.find(x => x.id === tenantId);
+      if (!t) return;
+      const r = getRentRecord(t, month, year);
+      const msg = buildReminderMessage(t, r, month, year);
       const clean = (t.phone || '').replace(/[^0-9]/g, '');
       const phone = clean.length === 10 ? '91' + clean : clean;
       window.open(`https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function sendSmsReminder(tenantId) {
+      const { month, year } = getSelectedMonthYear();
+      const t = allTenants.find(x => x.id === tenantId);
+      if (!t) return;
+      const r = getRentRecord(t, month, year);
+      const msg = buildReminderMessage(t, r, month, year).replace(/\*/g, '');
+      const clean = (t.phone || '').replace(/[^0-9]/g, '');
+      const phone = clean.length === 10 ? '+91' + clean : clean;
+      const sep = isIOS ? '&' : '?';
+      window.location.href = `sms:${phone}${sep}body=${encodeURIComponent(msg)}`;
     }
 
     // ==================== BATCH METER & EXCEL CSV ====================
@@ -2157,14 +2396,50 @@
               <span class="meta-tag">⚡ Rate: ₹${t.electricityRatePerUnit || 10}/u</span>
               ${t.joiningDate ? `<span class="meta-tag">📅 Joined: ${esc(t.joiningDate)}</span>` : ''}
             </div>
-            <div class="actions-row">
+            <div class="actions-row cols-5">
               <a class="btn-sm" href="tel:${esc(t.phone || '')}">📞 Call</a>
+              <button class="btn-sm amber" onclick="openTenantHistoryModal('${esc(t.id)}')">📜 Ledger</button>
               <button class="btn-sm wa" onclick="sendWhatsAppReminder('${esc(t.id)}')">💬 WA</button>
               <button class="btn-sm blue" onclick="openTenantModal('${esc(t.id)}')">✏️ Edit</button>
-              ${isMaster() ? `<button class="btn-sm danger" onclick="archiveOrDeleteTenant('${esc(t.id)}')">📦 Remove</button>` : `<button class="btn-sm" disabled>🔒</button>`}
+              ${isMaster() ? `<button class="btn-sm danger" onclick="archiveOrDeleteTenant('${esc(t.id)}')">📦 Exit</button>` : `<button class="btn-sm" disabled>🔒</button>`}
             </div>
           </div>`;
       }).join('');
+    }
+
+    function renderTenantShopPicker(editingTenant) {
+      const container = document.getElementById('tenantShopPickerChips');
+      if (!container) return;
+      const available = allShops.filter(s => {
+        const isVacant = s.status !== 'OCCUPIED' && !s.tenantId;
+        const isMine = editingTenant && (s.tenantId === editingTenant.id || (editingTenant.assignedShopIds || []).includes(s.id) || s.id === editingTenant.shopId);
+        return isVacant || isMine;
+      });
+      if (!available.length) {
+        container.innerHTML = '<span style="font-size:0.72rem;color:var(--text-muted);">Koi vacant shop list me nahi hai — neeche Shop No manually likh sakte hain.</span>';
+        return;
+      }
+      container.innerHTML = available.map(s => {
+        const sel = selectedShopIdsInModal.includes(s.id);
+        return `<button type="button" class="shop-pick-chip ${sel ? 'selected' : ''}" onclick="toggleShopPick('${esc(s.id)}')">${s.isPersonal ? '🏠' : '🏪'} ${esc(s.shopNumber)} (${formatCurrency(s.baseRent)})</button>`;
+      }).join('');
+    }
+
+    function toggleShopPick(shopId) {
+      if (selectedShopIdsInModal.includes(shopId)) {
+        selectedShopIdsInModal = selectedShopIdsInModal.filter(x => x !== shopId);
+      } else {
+        selectedShopIdsInModal.push(shopId);
+      }
+      const picked = allShops.filter(s => selectedShopIdsInModal.includes(s.id));
+      if (picked.length > 0) {
+        document.getElementById('tenShopNum').value = picked.map(s => s.shopNumber).join(', ');
+        const sumRent = picked.reduce((acc, s) => acc + (Number(s.baseRent) || 0), 0);
+        if (sumRent > 0) document.getElementById('tenRent').value = sumRent;
+        document.getElementById('tenIsPersonal').value = picked.every(s => s.isPersonal) ? 'true' : 'false';
+      }
+      const editId = document.getElementById('editTenantId').value;
+      renderTenantShopPicker(editId ? allTenants.find(x => x.id === editId) : null);
     }
 
     function openTenantModal(tenantId) {
@@ -2186,7 +2461,30 @@
       document.getElementById('tenJoinDate').value = t ? (t.joiningDate || '') : new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
       document.getElementById('tenIdProof').value = t ? (t.idProof || '') : '';
       document.getElementById('tenNotes').value = t ? (t.notes || '') : '';
+      selectedShopIdsInModal = t ? (Array.isArray(t.assignedShopIds) && t.assignedShopIds.length ? [...t.assignedShopIds] : (t.shopId ? [t.shopId] : [])) : [];
+      renderTenantShopPicker(t);
       document.getElementById('tenantModal').style.display = 'flex';
+    }
+
+    async function syncShopOccupancyForTenant(tenantObj, oldShopIds, newShopIds, isOccupied) {
+      const toRelease = oldShopIds.filter(sid => !newShopIds.includes(sid));
+      for (const sid of toRelease) {
+        const s = allShops.find(x => x.id === sid);
+        if (s) {
+          s.status = 'VACANT'; s.tenantId = null; s.tenantName = null; s.updatedAt = Date.now();
+          await fetch(`${FIREBASE_BASE}/shops/${sid}.json`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(s) }).catch(() => {});
+        }
+      }
+      for (const sid of newShopIds) {
+        const s = allShops.find(x => x.id === sid);
+        if (s) {
+          s.status = isOccupied ? 'OCCUPIED' : 'VACANT';
+          s.tenantId = isOccupied ? tenantObj.id : null;
+          s.tenantName = isOccupied ? tenantObj.name : null;
+          s.updatedAt = Date.now();
+          await fetch(`${FIREBASE_BASE}/shops/${sid}.json`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(s) }).catch(() => {});
+        }
+      }
     }
 
     async function submitTenantForm() {
@@ -2198,15 +2496,17 @@
       const monthlyRent = parseFloat(document.getElementById('tenRent').value) || 0;
       if (!name || !shopNumber || monthlyRent <= 0) { alert('Naam, Shop No aur Monthly Rent bharein.'); return; }
 
+      const oldShopIds = existing ? (Array.isArray(existing.assignedShopIds) && existing.assignedShopIds.length ? existing.assignedShopIds : (existing.shopId ? [existing.shopId] : [])) : [];
+      const newShopIds = [...selectedShopIdsInModal];
       const isPersonal = document.getElementById('tenIsPersonal').value === 'true';
       const tenantObj = {
         id, name,
         businessName: document.getElementById('tenBusiness').value.trim(),
         phone: document.getElementById('tenPhone').value.trim(),
-        shopId: existing ? (existing.shopId || '') : '',
+        shopId: newShopIds[0] || (existing ? (existing.shopId || '') : ''),
         shopNumber,
-        assignedShopIds: existing ? (existing.assignedShopIds || []) : [],
-        numberOfShops: shopNumber.split(',').filter(s => s.trim()).length || 1,
+        assignedShopIds: newShopIds,
+        numberOfShops: Math.max(newShopIds.length, shopNumber.split(',').filter(s => s.trim()).length || 1),
         advanceDeposit: parseFloat(document.getElementById('tenDeposit').value) || 0,
         monthlyRent,
         previousDues: parseFloat(document.getElementById('tenPrevDues').value) || 0,
@@ -2228,12 +2528,13 @@
       };
 
       await fetch(`${FIREBASE_BASE}/tenants/${id}.json`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(tenantObj) });
+      await syncShopOccupancyForTenant(tenantObj, oldShopIds, newShopIds, true);
       const idx = allTenants.findIndex(x => x.id === id);
       if (idx >= 0) allTenants[idx] = tenantObj; else allTenants.push(tenantObj);
       await writeActivityLog(existing ? 'UPDATE_TENANT' : 'ADD_TENANT', `Tenant ${existing ? 'Updated' : 'Added'}: ${name}`, `${shopNumber} • Rent: ${formatCurrency(monthlyRent)}`, id);
       closeModal('tenantModal');
       renderTenantsTab();
-      showToast('Tenant safalta-purvak save hua! ✓');
+      showToast('Tenant & Shop occupancy sync ho gaya! ✓');
     }
 
     async function archiveOrDeleteTenant(tenantId) {
@@ -2252,12 +2553,14 @@
         updatedAt: Date.now()
       };
       await fetch(`${FIREBASE_BASE}/tenants/${tenantId}.json`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(updated) });
+      const shopIds = Array.isArray(t.assignedShopIds) && t.assignedShopIds.length ? t.assignedShopIds : (t.shopId ? [t.shopId] : []);
+      await syncShopOccupancyForTenant(updated, [], shopIds, false);
       allTenants = allTenants.filter(x => x.id !== tenantId);
       archivedTenants.unshift(updated);
       document.getElementById('archivedCountText').innerText = `${archivedTenants.length} Archived Tenants`;
       await writeActivityLog('ARCHIVE_TENANT', `Tenant Archived: ${t.name}`, `Moved to Deleted Archive (${t.shopNumber}) — ${updated.exitReason}`, tenantId);
       renderTenantsTab();
-      showToast('Tenant Archive Box me shift ho gaya! 📦');
+      showToast('Tenant Archive Box me shift & Shop Vacant ho gayi! 📦');
     }
 
     // ==================== TAB 4: SUB-ADMINS (MASTER ONLY) ====================
@@ -2423,18 +2726,39 @@
       document.getElementById('noticeModal').style.display = 'flex';
     }
 
+    function setNoticeCatFilter(cat, btn) {
+      noticeCatFilter = cat;
+      document.querySelectorAll('#noticeCatFilters .chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderNoticesList();
+    }
+
     function renderNoticesList() {
       const el = document.getElementById('noticesList');
-      if (!allNotices.length) { el.innerHTML = '<div class="empty-state">Abhi koi notice nahi hai.</div>'; return; }
-      el.innerHTML = allNotices.map(n => `
+      const filtered = noticeCatFilter === 'ALL' ? allNotices : allNotices.filter(n => (n.category || 'GENERAL').toUpperCase() === noticeCatFilter);
+      if (!filtered.length) { el.innerHTML = '<div class="empty-state">Is category me koi notice nahi hai.</div>'; return; }
+      el.innerHTML = filtered.map(n => `
         <div style="border:1px solid ${n.priority==='URGENT'?'#FECACA':'var(--border)'};background:${n.priority==='URGENT'?'#FEF2F2':'#FFFFFF'};border-radius:11px;padding:10px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
             <strong style="font-size:0.86rem;">${n.priority==='URGENT'?'🚨 ':''}${esc(n.title)}</strong>
-            ${isMaster() ? `<button class="btn-sm danger" style="padding:4px 7px;" onclick="deleteNotice('${esc(n.id)}')">🗑️</button>` : ''}
+            <div style="display:flex;gap:4px;">
+              <button class="btn-sm wa" style="padding:4px 7px;" onclick="shareNoticeWa('${esc(n.id)}')">💬</button>
+              ${isMaster() ? `<button class="btn-sm danger" style="padding:4px 7px;" onclick="deleteNotice('${esc(n.id)}')">🗑️</button>` : ''}
+            </div>
           </div>
           <p style="font-size:0.78rem;color:#334155;margin-top:4px;line-height:1.4;">${esc(n.message)}</p>
-          <div style="font-size:0.68rem;color:var(--text-muted);margin-top:5px;">By ${esc(n.authorName || 'Admin')} • ${formatDateNice(n.createdAt)}</div>
+          <div style="font-size:0.68rem;color:var(--text-muted);margin-top:5px;">
+            <span class="meta-tag">${esc(n.category || 'GENERAL')}</span>
+            ${n.dueDate ? ` • Due: <b>${esc(n.dueDate)}</b>` : ''} • By ${esc(n.authorName || 'Admin')} • ${formatDateNice(n.createdAt)}
+          </div>
         </div>`).join('');
+    }
+
+    function shareNoticeWa(id) {
+      const n = allNotices.find(x => x.id === id);
+      if (!n) return;
+      const txt = `📢 *NASEEB LAL MARKET NOTICE*\n\n*${n.title}*\n${n.message}${n.dueDate ? '\nDue Date: ' + n.dueDate : ''}\n\n— ${n.authorName || 'Naseeb Lal Market Management'}`;
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(txt)}`, '_blank');
     }
 
     async function publishNotice() {
@@ -2444,15 +2768,19 @@
       if (!title || !message) { alert('Title aur message dono likhein.'); return; }
       const id = 'notice_' + Date.now();
       const notice = {
-        id, title, message, category: 'GENERAL',
+        id, title, message,
+        category: document.getElementById('noticeCategory').value || 'GENERAL',
         priority: document.getElementById('noticePriority').value,
         authorName: currentSession.displayName, authorRole: currentSession.role,
-        authorDeviceId: 'web_admin', dueDate: '', createdAt: Date.now(), isPinned: false, targetAudience: 'ALL'
+        authorDeviceId: 'web_admin',
+        dueDate: document.getElementById('noticeDueDate').value.trim(),
+        createdAt: Date.now(), isPinned: false, targetAudience: 'ALL'
       };
       await fetch(`${FIREBASE_BASE}/market_notices/${id}.json`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(notice) });
       allNotices.unshift(notice);
       document.getElementById('noticeTitle').value = '';
       document.getElementById('noticeMessage').value = '';
+      document.getElementById('noticeDueDate').value = '';
       document.getElementById('noticeCountBadge').innerText = allNotices.length;
       renderNoticesList();
       showToast('Notice publish ho gaya! 📢');
@@ -2471,7 +2799,7 @@
       const el = document.getElementById('activityList');
       if (!allActivityLogs.length) { el.innerHTML = '<div class="empty-state">Koi activity log nahi mila.</div>'; }
       else {
-        el.innerHTML = allActivityLogs.slice(0, 60).map(l => `
+        el.innerHTML = allActivityLogs.slice(0, 80).map(l => `
           <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:9px 10px;">
             <div style="display:flex;justify-content:space-between;gap:6px;">
               <strong style="font-size:0.8rem;color:var(--navy-dark);">${esc(l.title || l.actionType || l.action)}</strong>
@@ -2497,9 +2825,10 @@
         <div style="border:1px solid #FECACA;background:#FEF2F2;border-radius:11px;padding:10px;display:flex;flex-direction:column;gap:6px;">
           <div><strong>${esc(t.name)}</strong> (${esc(t.shopNumber)})</div>
           <div style="font-size:0.74rem;color:#991B1B;">Exit: ${esc(t.exitDate || '—')} • Reason: ${esc(t.exitReason || 'Archived')}</div>
-          <div class="actions-row cols-2">
+          <div class="actions-row cols-3">
+            <button class="btn-sm amber" onclick="openTenantHistoryModal('${esc(t.id)}')">📜 Ledger</button>
             <button class="btn-sm primary" onclick="restoreArchivedTenant('${esc(t.id)}')">♻️ Restore</button>
-            <button class="btn-sm danger" onclick="permanentlyDeleteTenant('${esc(t.id)}')">🗑️ Permanent Delete</button>
+            <button class="btn-sm danger" onclick="permanentlyDeleteTenant('${esc(t.id)}')">🗑️ Delete</button>
           </div>
         </div>`).join('');
     }
@@ -2510,6 +2839,8 @@
       if (!t) return;
       const restored = { ...t, isActive: true, exitDate: '', exitReason: '', updatedAt: Date.now() };
       await fetch(`${FIREBASE_BASE}/tenants/${tenantId}.json`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(restored) });
+      const shopIds = Array.isArray(restored.assignedShopIds) && restored.assignedShopIds.length ? restored.assignedShopIds : (restored.shopId ? [restored.shopId] : []);
+      await syncShopOccupancyForTenant(restored, [], shopIds, true);
       archivedTenants = archivedTenants.filter(x => x.id !== tenantId);
       allTenants.push(restored);
       document.getElementById('archivedCountText').innerText = `${archivedTenants.length} Archived Tenants`;
@@ -2528,6 +2859,381 @@
       await writeActivityLog('PERMANENT_DELETE_TENANT', `Tenant Permanently Deleted`, `${t.name} (${t.shopNumber})`, tenantId);
       renderArchiveList();
       showToast('Tenant permanently delete ho gaya! 🗑️');
+    }
+
+    // ==================== FULL PARITY MODALS: BATCH REMINDERS, SINGLE METER, LEDGER/DOCS, DELEGATION, APP UPDATE ====================
+    function getPendingReminderQueue() {
+      const { month, year } = getSelectedMonthYear();
+      return allTenants.filter(t => matchesWorkspace(t.isPersonal)).map(t => {
+        const r = getRentRecord(t, month, year);
+        const pending = computeRentPending(r) + (Number(t.previousDues) || 0);
+        return { t, r, pending };
+      }).filter(x => x.pending > 0);
+    }
+
+    function openBatchReminderModal() {
+      batchRemSentMap = {};
+      renderBatchReminderList();
+      document.getElementById('batchReminderModal').style.display = 'flex';
+    }
+
+    function setBatchRemChannel(ch) {
+      batchRemChannel = ch;
+      document.getElementById('remChanWa').classList.toggle('active', ch === 'WHATSAPP');
+      document.getElementById('remChanSms').classList.toggle('active', ch === 'SMS');
+      renderBatchReminderList();
+    }
+
+    function renderBatchReminderList() {
+      const { month, year } = getSelectedMonthYear();
+      const queue = getPendingReminderQueue();
+      const sentCount = queue.filter(x => batchRemSentMap[x.t.id]).length;
+      const totalDue = queue.reduce((a, b) => a + b.pending, 0);
+      document.getElementById('batchRemSummary').innerText = `${month} ${year} • ${queue.length} Pending Tenants • Total Due: ${formatCurrency(totalDue)} • Sent: ${sentCount}/${queue.length}`;
+
+      const nextBtn = document.getElementById('batchRemNextBtn');
+      const nextItem = queue.find(x => !batchRemSentMap[x.t.id]);
+      if (!queue.length) {
+        nextBtn.style.display = 'none';
+        document.getElementById('batchRemList').innerHTML = '<div class="empty-state">🎉 Koi pending dues nahi hai! Sab paid hai.</div>';
+        return;
+      }
+      nextBtn.style.display = 'flex';
+      nextBtn.innerText = nextItem
+        ? `▶ Next (${sentCount + 1}/${queue.length}): ${nextItem.t.shopNumber} (${nextItem.t.name}) via ${batchRemChannel}`
+        : '✅ Sabhi Pending Tenants ko Reminder Bhej Diya Gaya!';
+
+      document.getElementById('batchRemList').innerHTML = queue.map(({ t, pending }) => {
+        const sentVia = batchRemSentMap[t.id];
+        return `
+          <div style="background:${sentVia ? '#ECFDF5' : '#F8FAFC'};border:1px solid ${sentVia ? '#A7F3D0' : 'var(--border)'};border-radius:10px;padding:9px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:0.82rem;font-weight:800;">${esc(t.shopNumber)} • ${esc(t.businessName || t.name)}</div>
+              <div style="font-size:0.71rem;color:${sentVia ? 'var(--green)' : 'var(--red)'};font-weight:700;">
+                ${sentVia ? `✓ Sent via ${sentVia}` : `Baaki: ${formatCurrency(pending)} • ${esc(t.phone || 'No Phone')}`}
+              </div>
+            </div>
+            <div style="display:flex;gap:5px;">
+              <button class="btn-sm wa" style="padding:6px 8px;" onclick="sendQueuedReminder('${esc(t.id)}','WHATSAPP')">💬 WA</button>
+              <button class="btn-sm blue" style="padding:6px 8px;" onclick="sendQueuedReminder('${esc(t.id)}','SMS')">✉️ SMS</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function sendQueuedReminder(tenantId, channel) {
+      batchRemSentMap[tenantId] = channel;
+      if (channel === 'SMS') sendSmsReminder(tenantId);
+      else sendWhatsAppReminder(tenantId);
+      renderBatchReminderList();
+    }
+
+    function sendNextQueuedReminder() {
+      const queue = getPendingReminderQueue();
+      const nextItem = queue.find(x => !batchRemSentMap[x.t.id]);
+      if (!nextItem) { showToast('Sabhi reminders bhej diye gaye! ✓'); return; }
+      sendQueuedReminder(nextItem.t.id, batchRemChannel);
+    }
+
+    // Single Tenant Electricity Meter Calculator
+    function openSingleMeterModal(tenantId) {
+      const { month, year } = getSelectedMonthYear();
+      const t = allTenants.find(x => x.id === tenantId);
+      if (!t) return;
+      const r = getRentRecord(t, month, year);
+      selectedTenantForMeter = { t, r };
+      document.getElementById('smTitle').innerText = `⚡ Meter: ${t.shopNumber} (${month} ${year})`;
+      document.getElementById('smPrev').value = r.prevMeterReading || t.lastMeterReading || 0;
+      document.getElementById('smRate').value = r.electricityRatePerUnit || t.electricityRatePerUnit || 10;
+      document.getElementById('smCur').value = r.currentMeterReading > 0 ? r.currentMeterReading : '';
+      updateSingleMeterCalc();
+      document.getElementById('singleMeterModal').style.display = 'flex';
+    }
+
+    function updateSingleMeterCalc() {
+      if (!selectedTenantForMeter) return;
+      const { t, r } = selectedTenantForMeter;
+      const prev = parseFloat(document.getElementById('smPrev').value) || 0;
+      const cur = parseFloat(document.getElementById('smCur').value) || 0;
+      const rate = parseFloat(document.getElementById('smRate').value) || 10;
+      const units = Math.max(0, cur - prev);
+      const elecBill = units * rate;
+      const baseRent = Math.max(0, (Number(r.amountDue) || Number(t.monthlyRent) || 0) - (Number(r.electricityBill) || 0));
+      const newTotal = baseRent + elecBill;
+      const warn = cur > 0 && cur < prev ? '<div style="color:var(--red);font-weight:700;">⚠️ Current reading previous se kam nahi ho sakti!</div>' : '';
+      document.getElementById('smCalcPreview').innerHTML = `
+        ${warn}
+        Units Consumed: <b>${units.toFixed(1)} units</b> × ₹${rate}/unit = <b style="color:var(--gold-dark);">${formatCurrency(elecBill)}</b><br>
+        Base Rent + Tax: <b>${formatCurrency(baseRent)}</b> → New Kul Bill: <b style="color:var(--navy-dark);">${formatCurrency(newTotal)}</b>
+      `;
+    }
+
+    async function submitSingleMeter() {
+      if (!selectedTenantForMeter || !currentSession) return;
+      const { t, r } = selectedTenantForMeter;
+      const prev = parseFloat(document.getElementById('smPrev').value) || 0;
+      const cur = parseFloat(document.getElementById('smCur').value) || 0;
+      const rate = parseFloat(document.getElementById('smRate').value) || 10;
+      if (cur <= 0 || cur < prev) { alert('Sahi current reading daalein (>= previous reading).'); return; }
+      const units = Math.max(0, cur - prev);
+      const elecBill = units * rate;
+      const baseRent = Math.max(0, (Number(r.amountDue) || Number(t.monthlyRent) || 0) - (Number(r.electricityBill) || 0));
+      const newTotal = baseRent + elecBill;
+
+      const updatedRent = {
+        ...r, prevMeterReading: prev, currentMeterReading: cur,
+        electricityRatePerUnit: rate, electricityBill: elecBill,
+        amountDue: newTotal, updatedAt: Date.now()
+      };
+      await saveRentToFirebase(updatedRent);
+      t.lastMeterReading = cur;
+      t.electricityRatePerUnit = rate;
+      await fetch(`${FIREBASE_BASE}/tenants/${t.id}/lastMeterReading.json`, { method: 'PUT', body: String(cur) });
+      await writeActivityLog('METER_READING', `Electricity Updated: ${t.shopNumber}`, `${prev} → ${cur} (${units} u @ ₹${rate} = ${formatCurrency(elecBill)})`, t.id, t.shopId || '');
+      closeModal('singleMeterModal');
+      renderDashboard();
+      showToast(`Bijli Bill ${formatCurrency(elecBill)} save ho gaya! ⚡`);
+    }
+
+    // Tenant Full Rent History Ledger & Agreement Summary Doc
+    function openTenantHistoryModal(tenantId) {
+      const t = allTenants.find(x => x.id === tenantId) || archivedTenants.find(x => x.id === tenantId);
+      if (!t) return;
+      currentTenantDocObj = t;
+      const history = allRents.filter(r => r.tenantId === t.id)
+        .sort((a, b) => (Number(b.year) - Number(a.year)) || (MONTHS.indexOf(b.month) - MONTHS.indexOf(a.month)));
+      const totalBilled = history.reduce((a, r) => a + (Number(r.amountDue) || 0), 0);
+      const totalPaid = history.reduce((a, r) => a + (Number(r.amountPaid) || 0), 0);
+      const totalPending = Math.max(0, totalBilled - totalPaid) + (Number(t.previousDues) || 0);
+
+      document.getElementById('thTitle').innerText = `📜 ${t.name} (${t.shopNumber})`;
+      document.getElementById('thStats').innerHTML = `
+        <strong>${esc(t.businessName || t.name)}</strong> • Phone: ${esc(t.phone || '—')} • Rent: <b>${formatCurrency(t.monthlyRent)}/mo</b><br>
+        Deposit: <b>${formatCurrency(t.advanceDeposit)}</b> | Total Paid: <b style="color:var(--green);">${formatCurrency(totalPaid)}</b> | Net Pending: <b style="color:var(--red);">${formatCurrency(totalPending)}</b>
+      `;
+
+      const listEl = document.getElementById('thLedgerList');
+      if (!history.length) {
+        listEl.innerHTML = '<div class="empty-state" style="padding:14px;">Abhi tak koi monthly rent history recorded nahi hai.</div>';
+      } else {
+        listEl.innerHTML = history.map(r => {
+          const st = getRentStatus(r);
+          const pend = computeRentPending(r);
+          return `
+            <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:9px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-weight:800;font-size:0.8rem;">${esc(r.month)} ${r.year} • ${esc(r.paymentMode || 'CASH')}</div>
+                <div style="font-size:0.7rem;color:var(--text-muted);">Bill: ${formatCurrency(r.amountDue)} | Paid: ${formatCurrency(r.amountPaid)}${pend > 0 ? ' | Due: ' + formatCurrency(pend) : ''}${r.paidDate ? ' • ' + esc(r.paidDate) : ''}</div>
+              </div>
+              <span class="badge ${st==='PAID'?'paid':(st==='PARTIAL'?'partial':'pending')}">${st}</span>
+            </div>`;
+        }).join('');
+      }
+
+      const lines = [
+        '==================================================',
+        '       NASEEB LAL MARKET — TENANT LEDGER DOC      ',
+        '==================================================',
+        `Tenant Name    : ${t.name}`,
+        `Business Name  : ${t.businessName || 'N/A'}`,
+        `Assigned Unit  : ${t.shopNumber}`,
+        `Mobile Number  : ${t.phone || 'N/A'}`,
+        `Joining Date   : ${t.joiningDate || 'N/A'}`,
+        `ID Proof       : ${t.idProof || 'N/A'}`,
+        `Monthly Rent   : ${formatCurrency(t.monthlyRent)} (${t.billingCycle || 'MONTHLY'})`,
+        `Advance Deposit: ${formatCurrency(t.advanceDeposit)}`,
+        `Increment Rule : ${t.incrementPercent || 5}% every ${t.incrementYears || 1} year(s)`,
+        `Opening Arrears: ${formatCurrency(t.previousDues || 0)}`,
+        '--------------------------------------------------',
+        'PAYMENT HISTORY:',
+        ...(history.length ? history.map(r => `- ${r.month} ${r.year}: Due ${formatCurrency(r.amountDue)} | Paid ${formatCurrency(r.amountPaid)} | Status: ${getRentStatus(r)} ${r.paidDate ? '(' + r.paidDate + ' ' + (r.paymentMode || '') + ')' : ''}`) : ['- No historical rent records yet.']),
+        '--------------------------------------------------',
+        `LIFETIME BILLED : ${formatCurrency(totalBilled)}`,
+        `LIFETIME PAID   : ${formatCurrency(totalPaid)}`,
+        `NET OUTSTANDING : ${formatCurrency(totalPending)}`,
+        `Generated On    : ${new Date().toLocaleString('en-IN')}`
+      ];
+      currentTenantDocText = lines.join('\n');
+      document.getElementById('thDocPreview').innerText = currentTenantDocText;
+      document.getElementById('tenantHistoryModal').style.display = 'flex';
+    }
+
+    function copyTenantDocText() {
+      navigator.clipboard.writeText(currentTenantDocText);
+      showToast('Tenant Agreement & Ledger Copy Ho Gaya! 📋');
+    }
+
+    function shareTenantDocWa() {
+      if (!currentTenantDocObj) return;
+      const clean = (currentTenantDocObj.phone || '').replace(/[^0-9]/g, '');
+      const phone = clean.length === 10 ? '91' + clean : clean;
+      window.open(`https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(currentTenantDocText)}`, '_blank');
+    }
+
+    function printTenantDoc() {
+      const w = window.open('', '_blank');
+      w.document.write(`<!DOCTYPE html><html><head><title>Tenant Ledger</title><style>body{font-family:monospace;white-space:pre-wrap;padding:24px;font-size:13px;}</style></head><body>${esc(currentTenantDocText)}<script>window.print();<\/script></body></html>`);
+      w.document.close();
+    }
+
+    // Monthly Google Docs Text Report
+    function openDocsReportModal() {
+      const { month, year } = getSelectedMonthYear();
+      const wsTenants = allTenants.filter(t => matchesWorkspace(t.isPersonal));
+      let totalDue = 0, totalPaid = 0, totalArrears = 0;
+      const unitLines = wsTenants.map((t, i) => {
+        const r = getRentRecord(t, month, year);
+        const st = getRentStatus(r);
+        const pend = computeRentPending(r);
+        totalDue += Number(r.amountDue) || 0;
+        totalPaid += Number(r.amountPaid) || 0;
+        totalArrears += Number(t.previousDues) || 0;
+        return `${String(i + 1).padStart(2, '0')}. ${t.shopNumber} | ${t.name} | Bill: ${formatCurrency(r.amountDue)} | Paid: ${formatCurrency(r.amountPaid)} | Bal: ${formatCurrency(pend)} [${st}]`;
+      });
+      const rate = totalDue > 0 ? Math.round((totalPaid / totalDue) * 100) : 0;
+      currentMonthlyDocText = [
+        '========================================================',
+        `   NASEEB LAL MARKET — MONTHLY REPORT (${month.toUpperCase()} ${year})`,
+        '========================================================',
+        `Workspace       : ${currentWorkspace}`,
+        `Active Tenants  : ${wsTenants.length}`,
+        `Total Billed    : ${formatCurrency(totalDue)}`,
+        `Total Collected : ${formatCurrency(totalPaid)} (${rate}%)`,
+        `Month Pending   : ${formatCurrency(Math.max(0, totalDue - totalPaid))}`,
+        `Opening Arrears : ${formatCurrency(totalArrears)}`,
+        '--------------------------------------------------------',
+        'UNIT-WISE LEDGER:',
+        ...unitLines,
+        '--------------------------------------------------------',
+        `Prepared By: ${currentSession ? currentSession.displayName : 'Admin'} | ${new Date().toLocaleString('en-IN')}`
+      ].join('\n');
+      document.getElementById('monthlyDocPreview').innerText = currentMonthlyDocText;
+      document.getElementById('docsReportModal').style.display = 'flex';
+    }
+
+    function copyMonthlyDocText() {
+      navigator.clipboard.writeText(currentMonthlyDocText);
+      showToast('Monthly Report Copy Ho Gaya — Google Docs me paste karein! 📋');
+    }
+
+    function downloadMonthlyDocTxt() {
+      const { month, year } = getSelectedMonthYear();
+      const blob = new Blob([currentMonthlyDocText], { type: 'text/plain;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `NaseebLalMarket_${month}_${year}_GoogleDocsReport.txt`;
+      a.click();
+      showToast('Monthly Report .TXT Downloaded! ⬇️');
+    }
+
+    function printMonthlyDoc() {
+      const w = window.open('', '_blank');
+      w.document.write(`<!DOCTYPE html><html><head><title>Monthly Report</title><style>body{font-family:monospace;white-space:pre-wrap;padding:24px;font-size:12.5px;}</style></head><body>${esc(currentMonthlyDocText)}<script>window.print();<\/script></body></html>`);
+      w.document.close();
+    }
+
+    // Admin Profile Contact Edit
+    function openEditAdminModal() {
+      if (!isMaster()) return;
+      const prefs = getAdminProfilePrefs();
+      document.getElementById('admNameInput').value = prefs.name;
+      document.getElementById('admPhoneInput').value = prefs.phone;
+      document.getElementById('editAdminModal').style.display = 'flex';
+    }
+
+    function saveAdminProfile() {
+      if (!isMaster()) return;
+      const name = document.getElementById('admNameInput').value.trim() || 'Vimal Kumar';
+      const phone = document.getElementById('admPhoneInput').value.trim() || '7654138539';
+      localStorage.setItem('nlm_admin_profile_v1', JSON.stringify({ name, phone }));
+      currentSession.displayName = name;
+      currentSession.phone = phone;
+      localStorage.setItem(SESSION_KEY, JSON.stringify(currentSession));
+      document.getElementById('loggedInUserBadge').innerText = `${name} • Master Admin`;
+      document.getElementById('profileName').innerText = name;
+      document.getElementById('profileContactLine').innerText = `📞 Reminder Contact: ${phone}`;
+      closeModal('editAdminModal');
+      showToast('Admin contact update ho gaya! ✓');
+    }
+
+    // Sub-Admin Authority Delegation
+    function renderDelegationCard() {
+      const card = document.getElementById('delegationCard');
+      if (!card || !currentSession || currentSession.role !== 'SUB_ADMIN') {
+        if (card) card.style.display = 'none';
+        return;
+      }
+      const me = allSubAdmins.find(x => x.id === currentSession.subAdminId);
+      if (!me || !me.canManagePersonalTenants || !me.canDelegateAuthority) {
+        card.style.display = 'none';
+        return;
+      }
+      card.style.display = 'flex';
+      const list = Array.isArray(me.delegatedToUsernames) ? me.delegatedToUsernames : [];
+      const el = document.getElementById('delegatedUsersList');
+      if (!list.length) {
+        el.innerHTML = '<div style="font-size:0.75rem;color:#0F766E;">Abhi kisi ko authority delegate nahi ki gayi hai.</div>';
+      } else {
+        el.innerHTML = list.map(u => `
+          <div style="background:#FFFFFF;border:1px solid #99F6E4;border-radius:8px;padding:7px 10px;display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:0.8rem;color:var(--navy-dark);">@${esc(u)} <span class="badge paid" style="margin-left:4px;">FULL ACCESS</span></strong>
+            <button class="btn-sm danger" style="padding:4px 8px;" onclick="removeDelegatedUser('${esc(u)}')">✕ Remove</button>
+          </div>`).join('');
+      }
+    }
+
+    async function addDelegatedUser() {
+      const me = allSubAdmins.find(x => x.id === currentSession.subAdminId);
+      if (!me) return;
+      const uname = (document.getElementById('delegateUsernameInput').value || '').trim().toLowerCase();
+      if (!uname) return;
+      const list = Array.isArray(me.delegatedToUsernames) ? [...me.delegatedToUsernames] : [];
+      if (!list.includes(uname)) list.push(uname);
+      me.delegatedToUsernames = list;
+      await fetch(`${FIREBASE_BASE}/subadmins/${me.id}/delegatedToUsernames.json`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(list) });
+      document.getElementById('delegateUsernameInput').value = '';
+      renderDelegationCard();
+      showToast(`@${uname} ko authority mil gayi! 🤝`);
+    }
+
+    async function removeDelegatedUser(uname) {
+      const me = allSubAdmins.find(x => x.id === currentSession.subAdminId);
+      if (!me) return;
+      const list = (Array.isArray(me.delegatedToUsernames) ? me.delegatedToUsernames : []).filter(x => x !== uname);
+      me.delegatedToUsernames = list;
+      await fetch(`${FIREBASE_BASE}/subadmins/${me.id}/delegatedToUsernames.json`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(list) });
+      renderDelegationCard();
+      showToast(`@${uname} se authority hata di gayi!`);
+    }
+
+    // Master Admin: Broadcast Android App Update
+    function openAppUpdateModal() {
+      if (!isMaster()) return;
+      document.getElementById('updVerName').value = (appVersionInfo && appVersionInfo.latestVersionName) || '2.0.0';
+      document.getElementById('updVerCode').value = (appVersionInfo && appVersionInfo.latestVersionCode) || 2;
+      document.getElementById('updApkUrl').value = (appVersionInfo && appVersionInfo.downloadUrl) || 'https://github.com/vimal8533/Naseeblalapk/releases';
+      document.getElementById('updNotes').value = (appVersionInfo && appVersionInfo.releaseNotes) || '';
+      document.getElementById('updMandatory').checked = Boolean(appVersionInfo && appVersionInfo.isMandatory);
+      document.getElementById('appUpdateModal').style.display = 'flex';
+    }
+
+    async function publishAppUpdate() {
+      if (!isMaster()) return;
+      const payload = {
+        latestVersionName: document.getElementById('updVerName').value.trim() || '2.0.0',
+        latestVersionCode: parseInt(document.getElementById('updVerCode').value, 10) || 2,
+        downloadUrl: document.getElementById('updApkUrl').value.trim(),
+        releaseNotes: document.getElementById('updNotes').value.trim(),
+        isMandatory: document.getElementById('updMandatory').checked,
+        publishedAt: Date.now(),
+        publishedBy: currentSession.displayName
+      };
+      await fetch(`${FIREBASE_BASE}/app_version_info.json`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+      appVersionInfo = payload;
+      document.getElementById('appVersionSummary').innerText = `Live Broadcast: v${payload.latestVersionName} (Code ${payload.latestVersionCode})`;
+      await writeActivityLog('APP_UPDATE', `Broadcasted Update v${payload.latestVersionName}`, payload.releaseNotes || 'New Android update published');
+      closeModal('appUpdateModal');
+      showToast('Android App Update Broadcast Live! 🚀');
     }
 
     // ==================== BOOTSTRAP ====================
